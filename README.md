@@ -74,13 +74,14 @@ of draft changes are
 - Node 16.20.1 or a later Node 16 for the build. Druxt's schema build fails on
   newer Node.
 - Drupal 11.3 or later on PHP 8.3, with
-  [Canvas](https://www.drupal.org/project/canvas) 1.12.0 and the
+  [Canvas](https://www.drupal.org/project/canvas) 1.12.0 or later (1.14.0 needs
+  Drupal 11.4.8) and the
   [Druxt module](https://www.drupal.org/project/druxt) 1.2.2 or later.
   [Drupal CMS](https://www.drupal.org/drupal-cms) has Canvas already.
 - [Metatag](https://www.drupal.org/project/metatag), for the page head.
   Drupal CMS has it already.
 
-**Patch Canvas 1.12.0 before you build.** It answers HTTP 500 to the second
+**Patch Canvas before you build.** Canvas 1.12.0 to 1.14.0 answer HTTP 500 to the second
 page of any JSON:API collection of configuration entities
 ([Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360)), so `nuxt build`
 against a Drupal CMS site fails with `[fatal] 500: Internal Server Error`.
@@ -215,7 +216,7 @@ These are the commonest problems. [Troubleshooting](docs/troubleshooting.md)
 covers the rest.
 
 - **`nuxt build` stops with `[fatal] 500: Internal Server Error`.** Patch
-  Canvas 1.12.0, as [Requirements](#requirements) says.
+  Canvas, as [Requirements](#requirements) says.
 - **A component renders nothing in production.** It has no slots and no
   wrapper. Open the page in `nuxt dev` to see the wrapper names it accepts.
 - **A wrapper isn't used.** Check the name it registered under. Nuxt drops
@@ -229,7 +230,7 @@ covers the rest.
 These pages are also published as a [documentation site](https://contrib.druxtjs.org/druxt-canvas/).
 
 - [Drupal setup](docs/drupal-setup.md): modules, permissions, OAuth clients
-  and the Canvas 1.12.0 patch
+  and the Canvas patch
 - [Theming](docs/theming.md): wrapper names, page wrappers, block mappings
   and HTML inputs
 - [Troubleshooting](docs/troubleshooting.md)

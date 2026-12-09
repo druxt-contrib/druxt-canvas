@@ -14,7 +14,8 @@ Decoupled Router 2.0.7.
 ## Modules
 
 1. Install [Canvas](https://www.drupal.org/project/canvas) 1.12.0 or later. It
-   needs Drupal 11.3 or later and PHP 8.3 or later.
+   needs Drupal 11.3 or later and PHP 8.3 or later. Canvas 1.14.0 needs
+   Drupal 11.4.8 or later.
    [Drupal CMS](https://www.drupal.org/drupal-cms) has it already.
 2. Install the [Druxt module](https://www.drupal.org/project/druxt) 1.2.2 or
    later:

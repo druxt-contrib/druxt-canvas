@@ -52,7 +52,7 @@ Generating reads the backend, so start it first (`npm run example:setup`).
 `drupal/` is a Drupal 11 site on SQLite with the Druxt module and Canvas, which
 `npm run example:setup` provisions without Docker, with PHP 8.3 or later and
 Composer on the host. Its view displays fit on one JSON:API page, which keeps
-it clear of the Canvas 1.12.0 defect that
+it clear of the Canvas defect that
 [Drupal setup](../docs/drupal-setup.md#canvas-1120-and-the-druxt-build)
 describes.
 

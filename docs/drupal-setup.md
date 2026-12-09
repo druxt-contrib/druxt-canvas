@@ -88,8 +88,7 @@ As an anonymous visitor, or with your client's token:
    `inputs_resolved`.
 3. `curl https://drupal.example.com/jsonapi/entity_view_display/entity_view_display`
    answers 200, not 403.
-4. On a patched Canvas, the check in
-   [Canvas 1.12.0 and the Druxt build](#canvas-1120-and-the-druxt-build)
+4. The check in [Canvas 1.12.0 and the Druxt build](#canvas-1120-and-the-druxt-build)
    answers 200.
 
 ## Canvas 1.12.0 and the Druxt build
@@ -99,17 +98,12 @@ passes JSON:API's `page[offset]` on as a string under strict types. Any JSON:API
 request for a collection of configuration entities with a `page[offset]` then
 answers HTTP 500. Druxt Schema reads `entity_view_display` and
 `entity_form_display` page by page while `nuxt build` runs, and a Drupal CMS
-site has more than one page of them.
+site has more than one page of them, so the build stops with
+`[fatal] 500: Internal Server Error`.
 
 The defect is in Canvas, tracked in
-[Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360),
-and Canvas 1.13.0 has it too. Druxt Schema 0.12.2 and later read around it:
-when a later page fails, they read the displays again filtered by entity type,
-and by bundle where one entity type has more than a page of them. Update Druxt Schema, or Druxt Site to 0.15.2, and the build
-passes with no patch, unless one bundle has more than 50 view or form displays.
-
-With an older Druxt Schema, or more than 50 displays in one bundle, the build stops with
-`[fatal] 500: Internal Server Error`. Update it, or patch Canvas with
+[Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360).
+Until a release fixes it, patch Canvas with
 [Composer Patches](https://github.com/cweagans/composer-patches). Save this as
 `patches/canvas-3592360-config-entity-query-offset.patch`:
 

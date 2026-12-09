@@ -80,14 +80,12 @@ of draft changes are
 - [Metatag](https://www.drupal.org/project/metatag), for the page head.
   Drupal CMS has it already.
 
-**Build with Druxt Schema 0.12.2 or later.** Canvas 1.12.0 and 1.13.0 answer
-HTTP 500 to the second page of any JSON:API collection of configuration
-entities, [Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360). Druxt Schema 0.12.2, which Druxt Site 0.15.2 adds, reads
-around it, so `nuxt build` against a Drupal CMS site passes with no patch to
-Canvas. With an older Druxt Schema the build fails with
-`[fatal] 500: Internal Server Error`, and
-[Drupal setup](docs/drupal-setup.md#canvas-1120-and-the-druxt-build) has a
-patch for Canvas instead.
+**Patch Canvas 1.12.0 before you build.** It answers HTTP 500 to the second
+page of any JSON:API collection of configuration entities
+([Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360)), so `nuxt build`
+against a Drupal CMS site fails with `[fatal] 500: Internal Server Error`.
+[Drupal setup](docs/drupal-setup.md#canvas-1120-and-the-druxt-build) has the
+patch, for use until a Canvas release fixes it.
 
 ## Quick start
 
@@ -216,9 +214,8 @@ for anonymous visitors, published pages. It does not do:
 These are the commonest problems. [Troubleshooting](docs/troubleshooting.md)
 covers the rest.
 
-- **`nuxt build` stops with `[fatal] 500: Internal Server Error`.** Update
-  Druxt Schema to 0.12.2 or later, or patch Canvas, as
-  [Requirements](#requirements) says.
+- **`nuxt build` stops with `[fatal] 500: Internal Server Error`.** Patch
+  Canvas 1.12.0, as [Requirements](#requirements) says.
 - **A component renders nothing in production.** It has no slots and no
   wrapper. Open the page in `nuxt dev` to see the wrapper names it accepts.
 - **A wrapper isn't used.** Check the name it registered under. Nuxt drops
@@ -232,7 +229,7 @@ covers the rest.
 These pages are also published as a [documentation site](https://contrib.druxtjs.org/druxt-canvas/).
 
 - [Drupal setup](docs/drupal-setup.md): modules, permissions, OAuth clients
-  and the Canvas patch for an older Druxt Schema
+  and the Canvas 1.12.0 patch
 - [Theming](docs/theming.md): wrapper names, page wrappers, block mappings
   and HTML inputs
 - [Troubleshooting](docs/troubleshooting.md)

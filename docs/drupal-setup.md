@@ -88,7 +88,8 @@ As an anonymous visitor, or with your client's token:
    `inputs_resolved`.
 3. `curl https://drupal.example.com/jsonapi/entity_view_display/entity_view_display`
    answers 200, not 403.
-4. The check in [Canvas 1.12.0 and the Druxt build](#canvas-1120-and-the-druxt-build)
+4. On a patched Canvas, the check in
+   [Canvas 1.12.0 and the Druxt build](#canvas-1120-and-the-druxt-build)
    answers 200.
 
 ## Canvas 1.12.0 and the Druxt build
@@ -106,7 +107,7 @@ and Canvas 1.13.0 has it too. Druxt Schema 0.12.2 and later read around it:
 when a later page fails, they read the displays again filtered by entity type,
 and by bundle where one entity type has more than a page of them, so no request
 needs a page offset. Update Druxt Schema, or Druxt Site to 0.15.2, and the build
-passes with no patch.
+passes with no patch, unless one bundle has more than 50 view or form displays.
 
 With an older Druxt Schema the build stops with
 `[fatal] 500: Internal Server Error`. Update it, or patch Canvas with

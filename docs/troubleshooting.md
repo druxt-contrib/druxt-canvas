@@ -16,7 +16,8 @@ place. The module's warnings appear in the console, browser or server, after
 Canvas 1.12.0 and 1.13.0 answer HTTP 500 to the second page of a JSON:API
 collection of configuration entities, which Druxt Schema reads during the
 build. Update Druxt Schema to 0.12.2 or later, or Druxt Site to 0.15.2, which
-read around it. With an older Druxt Schema, patch Canvas, as
+read around it. With an older Druxt Schema, or more than 50 displays in one
+bundle, patch Canvas, as
 [Drupal setup](drupal-setup.md#canvas-1120-and-the-druxt-build) shows.
 
 ### `Cannot find module 'druxt-entity'`, or another Druxt module

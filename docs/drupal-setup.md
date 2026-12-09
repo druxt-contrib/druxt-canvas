@@ -105,11 +105,10 @@ The defect is in Canvas, tracked in
 [Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360),
 and Canvas 1.13.0 has it too. Druxt Schema 0.12.2 and later read around it:
 when a later page fails, they read the displays again filtered by entity type,
-and by bundle where one entity type has more than a page of them, so no request
-needs a page offset. Update Druxt Schema, or Druxt Site to 0.15.2, and the build
+and by bundle where one entity type has more than a page of them. Update Druxt Schema, or Druxt Site to 0.15.2, and the build
 passes with no patch, unless one bundle has more than 50 view or form displays.
 
-With an older Druxt Schema the build stops with
+With an older Druxt Schema, or more than 50 displays in one bundle, the build stops with
 `[fatal] 500: Internal Server Error`. Update it, or patch Canvas with
 [Composer Patches](https://github.com/cweagans/composer-patches). Save this as
 `patches/canvas-3592360-config-entity-query-offset.patch`:

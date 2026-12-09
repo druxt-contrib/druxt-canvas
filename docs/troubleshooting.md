@@ -13,7 +13,7 @@ place. The module's warnings appear in the console, browser or server, after
 
 ### `[fatal] 500: Internal Server Error`
 
-Canvas 1.12.0 answers HTTP 500 to the second page of a JSON:API collection of
+Canvas 1.12.0 to 1.14.0 answer HTTP 500 to the second page of a JSON:API collection of
 configuration entities, which Druxt Schema reads during the build. Patch
 Canvas, as [Drupal setup](drupal-setup.md#canvas-1120-and-the-druxt-build)
 shows.

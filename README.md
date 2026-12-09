@@ -81,7 +81,8 @@ of draft changes are
   Drupal CMS has it already.
 
 **Patch Canvas 1.12.0 before you build.** It answers HTTP 500 to the second
-page of any JSON:API collection of configuration entities, so `nuxt build`
+page of any JSON:API collection of configuration entities
+([Canvas issue 3592360](https://git.drupalcode.org/project/canvas/-/work_items/3592360)), so `nuxt build`
 against a Drupal CMS site fails with `[fatal] 500: Internal Server Error`.
 [Drupal setup](docs/drupal-setup.md#canvas-1120-and-the-druxt-build) has the
 patch, for use until a Canvas release fixes it.

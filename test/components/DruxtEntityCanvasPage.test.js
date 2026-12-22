@@ -187,4 +187,44 @@ describe('DruxtEntityCanvasPage', () => {
       '<article data-canvas-page="u">\n  <h2></h2>\n</article>'
     )
   })
+
+  // Drupal serves an alias under the prefix of the alias's own language.
+  test.each([
+    ['an alias of the default language', '/about', 'en', 'en', '/about'],
+    [
+      'an alias of a prefixed language',
+      '/demo-es',
+      'es',
+      'es',
+      '/spanish/demo-es',
+    ],
+    ['an untranslated page in Spanish', '/about', 'en', 'es', '/about'],
+    ['an alias for every language', '/about', 'und', 'es', '/spanish/about'],
+    ['no alias', null, 'es', 'es', '/spanish/page/7'],
+    ['a language with no known prefix', '/demo-fr', 'fr', 'fr', '/demo-fr'],
+  ])(
+    "links under the language's URL prefix: %s",
+    (_, alias, aliasLangcode, langcode, href) => {
+      const localVue = createVue({ components })
+      localVue.prototype.$druxt = {
+        options: { prefixes: { en: '', es: 'spanish' } },
+      }
+      const wrapper = mount(DruxtEntityCanvasPage, {
+        localVue,
+        attrs: { langcode },
+        propsData: {
+          entity: {
+            id: 'u',
+            attributes: {
+              title: 'Page',
+              drupal_internal__id: 7,
+              langcode,
+              path: { alias, langcode: aliasLangcode },
+            },
+          },
+        },
+      })
+      expect(wrapper.find('a').attributes('href')).toBe(href)
+    }
+  )
 })

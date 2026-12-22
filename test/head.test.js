@@ -43,4 +43,15 @@ describe('getHead', () => {
     })
     expect(getHead(undefined)).toStrictEqual({ meta: [], link: [] })
   })
+
+  test('keeps every value of a repeated meta tag', () => {
+    const image = (content) => ({
+      tag: 'meta',
+      attributes: { property: 'og:image', content },
+    })
+    expect(getHead([image('/1.png'), image('/2.png')]).meta).toStrictEqual([
+      { hid: 'og:image', property: 'og:image', content: '/1.png' },
+      { hid: 'og:image-2', property: 'og:image', content: '/2.png' },
+    ])
+  })
 })

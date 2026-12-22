@@ -11,6 +11,7 @@
  */
 export const getHead = (metatag) => {
   const head = { meta: [], link: [] }
+  const seen = {}
   for (const item of Array.isArray(metatag) ? metatag : []) {
     const { tag, attributes } = item || {}
     if (!attributes) continue
@@ -18,10 +19,13 @@ export const getHead = (metatag) => {
     if (tag === 'meta' && attributes.name === 'title') {
       head.title = attributes.content
     } else if (tag === 'meta') {
-      head.meta.push({
-        hid: attributes.name || attributes.property || attributes['http-equiv'],
-        ...attributes,
-      })
+      const key =
+        attributes.name || attributes.property || attributes['http-equiv']
+      // Nuxt keeps one meta tag per hid, so a repeated tag, such as a second
+      // `og:image`, gets one of its own.
+      seen[key] = (seen[key] || 0) + 1
+      const hid = seen[key] > 1 ? `${key}-${seen[key]}` : key
+      head.meta.push({ hid, ...attributes })
     } else if (tag === 'link') {
       head.link.push({ hid: attributes.rel, ...attributes })
     }

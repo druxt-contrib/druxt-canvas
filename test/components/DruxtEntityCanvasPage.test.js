@@ -201,10 +201,11 @@ describe('DruxtEntityCanvasPage', () => {
     ['an untranslated page in Spanish', '/about', 'en', 'es', '/about'],
     ['an alias for every language', '/about', 'und', 'es', '/spanish/about'],
     ['no alias', null, 'es', 'es', '/spanish/page/7'],
+    ['no alias or translation', null, 'en', 'es', '/spanish/page/7', 'en'],
     ['a language with no known prefix', '/demo-fr', 'fr', 'fr', '/demo-fr'],
   ])(
     "links under the language's URL prefix: %s",
-    (_, alias, aliasLangcode, langcode, href) => {
+    (_, alias, aliasLangcode, langcode, href, entityLangcode = langcode) => {
       const localVue = createVue({ components })
       localVue.prototype.$druxt = {
         options: { prefixes: { en: '', es: 'spanish' } },
@@ -218,7 +219,7 @@ describe('DruxtEntityCanvasPage', () => {
             attributes: {
               title: 'Page',
               drupal_internal__id: 7,
-              langcode,
+              langcode: entityLangcode,
               path: { alias, langcode: aliasLangcode },
             },
           },

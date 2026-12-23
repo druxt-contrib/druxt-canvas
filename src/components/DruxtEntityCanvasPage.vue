@@ -32,16 +32,29 @@ export default {
 
   computed: {
     /**
-     * The page path: its alias, or its Drupal path.
+     * The page path: its alias, or its Drupal path, under the URL prefix of
+     * its language. An alias belongs to one language, unless it is for all.
      *
      * @type {string|false}
      */
-    path: ({ entity }) => {
-      const attributes = entity.attributes || {}
-      if ((attributes.path || {}).alias) return attributes.path.alias
-      return attributes.drupal_internal__id
-        ? `/page/${attributes.drupal_internal__id}`
-        : false
+    path() {
+      const attributes = this.entity.attributes || {}
+      const { alias, langcode } = attributes.path || {}
+      const path =
+        alias ||
+        (attributes.drupal_internal__id
+          ? `/page/${attributes.drupal_internal__id}`
+          : false)
+      if (!path) return false
+
+      const lang =
+        alias && langcode && langcode !== 'und'
+          ? langcode
+          : this.$attrs.langcode || attributes.langcode
+      // Druxt before 0.26 has no prefixes, and the path stays as it is.
+      const { prefixes } = (this.$druxt || {}).options || {}
+      const prefix = (prefixes || {})[lang]
+      return prefix ? `/${prefix}${path}` : path
     },
 
     /**

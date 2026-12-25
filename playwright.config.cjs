@@ -15,6 +15,10 @@ const { defineConfig, devices } = require('@playwright/test')
  * pipelines do, because some checks hold only for a production build. That
  * needs the module built and the example backend up with the example's
  * dependencies: `npm run build && npm run example:setup` once.
+ *
+ * test/e2e/server.spec.cjs reads the example's server build instead, as the
+ * `server` project. It runs when PLAYWRIGHT_SERVER_URL is the address that
+ * build is served at, with the backend up: run it as `--project server`.
  */
 module.exports = defineConfig({
   testDir: './test/e2e',
@@ -44,33 +48,53 @@ module.exports = defineConfig({
       maxDiffPixelRatio: 0.01,
     },
   },
+  // The viewports read the generated example, and the `server` project reads
+  // the server build.
   projects: [
     {
       name: 'phone',
+      testIgnore: 'server.spec.cjs',
       use: { ...devices['Pixel 5'] },
     },
     {
       // Chromium, not the device's WebKit default: one browser everywhere
       // keeps the baselines comparable and the runners small.
       name: 'tablet',
+      testIgnore: 'server.spec.cjs',
       use: { ...devices['iPad (gen 7)'], defaultBrowserType: 'chromium' },
     },
     {
       name: 'desktop',
+      testIgnore: 'server.spec.cjs',
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1280, height: 800 },
       },
     },
+    ...(process.env.PLAYWRIGHT_SERVER_URL
+      ? [
+          {
+            name: 'server',
+            testMatch: 'server.spec.cjs',
+            use: {
+              ...devices['Desktop Chrome'],
+              baseURL: process.env.PLAYWRIGHT_SERVER_URL,
+            },
+          },
+        ]
+      : []),
   ],
-  webServer: process.env.PLAYWRIGHT_BASE_URL
-    ? undefined
-    : {
-        // What the pipelines serve: the generated example, which reads the
-        // backend while it generates.
-        command: 'npm run example:generate && npm run serve',
-        url: 'http://localhost:3000',
-        reuseExistingServer: !process.env.CI,
-        timeout: 300 * 1000,
-      },
+  // A server build writes over the generated example, so with the server
+  // build's address given, nothing is generated.
+  webServer:
+    process.env.PLAYWRIGHT_BASE_URL || process.env.PLAYWRIGHT_SERVER_URL
+      ? undefined
+      : {
+          // What the pipelines serve: the generated example, which reads the
+          // backend while it generates.
+          command: 'npm run example:generate && npm run serve',
+          url: 'http://localhost:3000',
+          reuseExistingServer: !process.env.CI,
+          timeout: 300 * 1000,
+        },
 })

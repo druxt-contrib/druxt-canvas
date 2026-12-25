@@ -3,10 +3,11 @@ const { test, expect } = require('@playwright/test')
 /**
  * End-to-end checks against the generated example application.
  *
- * The unit tests render the components with test doubles for Nuxt. These
+ * The component tests render the components against a fake Drupal. These
  * read what a real Nuxt build of the module produces: the components it
- * registers, the block mappings it leaves out at build time, the site's own
- * wrapper components and the page head.
+ * registers, the blocks whose Druxt module is not installed, the site's own
+ * wrapper components and the page head. test/e2e/server.spec.cjs reads the
+ * server build.
  *
  * `/` and `/external` render Canvas pages saved from a Drupal CMS site with
  * Canvas (test/fixtures), for Mercury's components. The example backend has
@@ -52,12 +53,30 @@ test.describe('a saved Canvas page', () => {
   }) => {
     await page.goto('/')
 
-    // The page holds a menu block and a views block, and the example installs
-    // neither druxt-menu nor druxt-views. Each block renders an empty element
-    // in production, with no debug message, and the rest of the page renders.
+    // The page holds a menu block, and the example does not install
+    // @druxt/menu. The block renders an empty element in production, with no
+    // debug message, and the rest of the page renders. The page's views block
+    // renders through the site's own wrapper, as the next test shows.
     await expect(page.locator('nav')).toHaveCount(0)
     await expect(page.locator('details')).toHaveCount(0)
+    await expect(
+      page.locator('[data-canvas-uuid="039863db-c7e7-49b5-9c7a-7a1325c9d4d6"]')
+    ).toBeEmpty()
     await expect(page.locator('a.button')).toHaveText('Read the docs')
+  })
+
+  test("renders a site's own component in place of the module's wrapper of the same name", async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    // components/DruxtCanvasBlockViewsBlock.vue has the name of the module's
+    // views block wrapper.
+    await expect(
+      page.locator(
+        'aside.views-block[data-canvas-uuid="0655097b-ed45-46db-bdf3-37cf0b641503"]'
+      )
+    ).toHaveText('The recent_pages view goes here.')
   })
 
   test('renders a code component through a wrapper named in full', async ({
@@ -65,8 +84,7 @@ test.describe('a saved Canvas page', () => {
   }) => {
     await page.goto('/external')
 
-    // components/DruxtCanvasJsDruxtCard.vue: in a folder named after its
-    // parts, Nuxt 2 would register it under a shorter name.
+    // components/DruxtCanvasJsDruxtCard.vue, the wrapper for js.druxt_card.
     await expect(page.locator('.druxt-card h3')).toHaveText('A Druxt card')
     await expect(page.locator('.druxt-card p')).toHaveText(
       'Props arrive as data.'

@@ -45,13 +45,17 @@ pages. Name a language wrapper only as broadly as you mean it.
 ## Inputs
 
 The instance's inputs are the wrapper's props, in camelCase, so `heading_text`
-is `headingText`. Declare the inputs you use as props. Add
-`DruxtCanvasComponentMixin` so the inputs you don't declare stay out of the
-markup, rather than becoming HTML attributes.
+is `headingText`. Declare the inputs you use as props. A wrapper receives only
+the props it declares, so the inputs you don't declare stay out of the markup.
 
-The mixin also declares `canvas`, the instance itself: `uuid`, `componentId`,
+Spread `druxtCanvasComponentProps`, from `@druxt-contrib/canvas/runtime`, into
+the props. It declares `canvas`, the instance itself: `uuid`, `componentId`,
 `componentVersion`, `label`, `inputs` by their Canvas names, and `slots`, the
-slot names.
+slot names. `DruxtCanvasComponentMixin` declares the same props, for a wrapper
+written with the Options API.
+
+An input whose camelCase name is `canvas`, `langcode`, `modelValue`, `key` or
+`ref` never arrives as a prop. Read it from `canvas.inputs`.
 
 The inputs are the values Canvas resolved, from each item's `inputs_resolved`.
 The stored `inputs` are not read.
@@ -83,21 +87,22 @@ Each Canvas slot is a Vue slot of the same name. Mercury's section,
 `components/druxt/canvas/sdc/mercury/Section.vue`:
 
 ```vue
+<script setup lang="ts">
+import { druxtCanvasComponentProps } from '@druxt-contrib/canvas/runtime'
+
+defineProps(druxtCanvasComponentProps)
+</script>
+
 <template>
   <section>
     <header><slot name="header_slot" /></header>
     <div class="columns"><slot name="main_slot" /></div>
   </section>
 </template>
-
-<script>
-import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-
-export default {
-  mixins: [DruxtCanvasComponentMixin],
-}
-</script>
 ```
+
+A slot renders its components with their own props. Props a wrapper passes to
+a slot don't reach them.
 
 The `default` slot is the component's default output, unless the Canvas
 component has a slot named `default` of its own.
@@ -105,20 +110,24 @@ component has a slot named `default` of its own.
 ## Default output
 
 Without a wrapper, a Canvas component renders its default output, as every
-Druxt module does: the content of its Canvas slots, in order. A page stays
-readable while you write its wrappers.
+Druxt module does: the content of its Canvas slots in order, rendered in place. A page
+stays readable while you write its wrappers.
 
-A Canvas component with no slots, such as a heading, has no default output. In
-development, Druxt's debug message says so and names the wrapper components it
-would accept. Production renders an empty element.
+A Canvas component with no slots, such as a heading, has no default output, and
+renders nothing. In development, Druxt reports it to its development tools,
+with the wrapper components it would accept. With
+`druxt.develMessages: 'inline'`, the message shows on the page instead.
 
 ## Naming the file
 
-Nuxt 2 names a component from its folders and its file name, but drops the
-folders when the file name starts with a word they contain.
-`components/druxt/canvas/js/DruxtCard.vue` registers as `DruxtCard`, not
-`DruxtCanvasJsDruxtCard`. For a component whose name starts that way, use the
-full name as the file name: `components/DruxtCanvasJsDruxtCard.vue`.
+Nuxt names a component from its folders and its file name. It drops the
+folder names that the file name repeats at its start, so
+`components/druxt/canvas/sdc/mercury/MercuryHeading.vue` registers as
+`DruxtCanvasSdcMercuryHeading` too. The full name as the file name, such as
+`components/DruxtCanvasSdcMercuryHeading.vue`, always works.
+
+Druxt registers every component whose name starts with `Druxt` globally, which
+a wrapper needs.
 
 ## Page wrappers
 
@@ -132,22 +141,19 @@ instances. Its `default` slot renders the components, and each root component
 has a slot named by its UUID:
 
 ```vue
+<script setup lang="ts">
+defineProps({
+  entity: { type: Object, required: true },
+  tree: { type: Array, default: () => [] },
+})
+</script>
+
 <template>
   <main>
     <h1>{{ entity.attributes.title }}</h1>
     <slot />
   </main>
 </template>
-
-<script>
-export default {
-  inheritAttrs: false,
-  props: {
-    entity: { type: Object, required: true },
-    tree: { type: Array, default: () => [] },
-  },
-}
-</script>
 ```
 
 Without a page wrapper, a page renders its component tree.
@@ -155,8 +161,8 @@ Without a page wrapper, a page renders its component tree.
 ## Menu, views and breadcrumb blocks
 
 Canvas places Drupal's menu, views and breadcrumb blocks as components, with
-their settings as inputs. With the matching Druxt module installed, they render
-with no wrapper of your own:
+their settings as inputs. With the matching Druxt module in the site's
+`modules`, they render with no wrapper of your own:
 
 | Canvas component ID                  | Renders           | Props                                                         |
 | ------------------------------------ | ----------------- | ------------------------------------------------------------- |
@@ -165,9 +171,14 @@ with no wrapper of your own:
 | `block.system_breadcrumb_block`      | `DruxtBreadcrumb` |                                                               |
 
 The block label shows when the block displays it. A more specific wrapper
-replaces a mapping, such as `DruxtCanvasBlockSystemMenuBlockMain` for the main
-menu, and a site's own wrapper with the same name as a mapping is kept. A
-mapping whose Druxt module is not installed is left out of the build.
+replaces a block wrapper, such as `DruxtCanvasBlockSystemMenuBlockMain` for the
+main menu. A site's own wrapper with the same name as a block wrapper replaces
+it.
+
+A block wrapper finds its Druxt component each time it renders, so the order of
+the site's `modules` doesn't matter. Without the Druxt module, development
+shows a message in the block's place, and production renders an empty element
+with the block's `data-canvas-uuid`.
 
 ## Canvas pages in a view
 

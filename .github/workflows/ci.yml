@@ -174,23 +174,18 @@ jobs:
   # runner, and this runner renders differently.
   e2e:
     runs-on: ubuntu-latest
-    # The example runs on Nuxt 2 until the next pull request ports it, and this
-    # module cannot load there. Each step after the checkout runs once
-    # example/nuxt/nuxt.config.ts, the Nuxt 4 example's config, exists.
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           persist-credentials: false
 
       - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240  # v2
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         with:
           php-version: '8.4'
           extensions: pdo_sqlite, gd, intl, zip, opcache
           tools: composer:2
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -199,45 +194,44 @@ jobs:
             example/nuxt/package-lock.json
 
       - run: corepack enable && corepack prepare --activate
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       # The Druxt 2 packages, built from source once per pin and cached. The
       # overrides in package.json point at them.
       - uses: ./.github/actions/druxt
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npm ci
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npm run build
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - name: Provision and start the example backend
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         env:
           WEBSERVER_HOST: 127.0.0.1
           WEBSERVER_PORT: 8888
         run: npm run example:assemble && npm run example:provision && npm run example:start
 
       - name: Backend answers JSON:API
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         run: . ./example/.env && curl -sf "${BASE_URL}/jsonapi" | grep -q '"jsonapi"'
 
       - run: npm run example:install
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npm run example:generate
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npx playwright install --with-deps chromium
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - name: End-to-end tests against the generated example
-        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         run: |
           npm run serve &
           bash scripts/wait-for-server.sh
           PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 npm run test:e2e
+
+      # The server build writes over the generated example, so it comes after
+      # the tests that read the generated one.
+      - name: End-to-end tests against the server build
+        run: |
+          npm --prefix example/nuxt run build
+          HOST=127.0.0.1 PORT=3001 node example/nuxt/.output/server/index.mjs &
+          bash scripts/wait-for-server.sh http://127.0.0.1:3001/ 60
+          PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 PLAYWRIGHT_SERVER_URL=http://127.0.0.1:3001 npx playwright test --project server
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: failure()

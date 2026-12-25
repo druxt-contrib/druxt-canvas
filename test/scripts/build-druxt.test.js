@@ -245,7 +245,7 @@ describe('main', () => {
 // build after a change of the pin, and a build on another machine never
 // matches it.
 describe('the lock files', () => {
-  test.each([['package-lock.json']])(
+  test.each([['package-lock.json'], ['example/nuxt/package-lock.json']])(
     '%s lists the vendor/druxt tarballs without a hash',
     (file) => {
       const { packages } = JSON.parse(readFileSync(file, 'utf8'))

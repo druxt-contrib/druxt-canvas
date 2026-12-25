@@ -1,8 +1,9 @@
 # Troubleshooting
 
-In development, a module that can't render shows Druxt's debug message in its
-place. The module's warnings appear in the console, browser or server, after
-`[druxt-canvas]`. Production shows and logs neither.
+In development, a module that fails shows Druxt's debug message in its place.
+A missing wrapper goes to Druxt's development tools. The module's warnings
+appear in the console, browser or server, after `[druxt-canvas]`. Production
+shows and logs none of these.
 
 - [The build](#the-build)
 - [A page](#a-page)
@@ -18,10 +19,11 @@ configuration entities, which Druxt Schema reads during the build. Patch
 Canvas, as [Drupal setup](drupal-setup.md#canvas-1120-and-the-druxt-build)
 shows.
 
-### `Cannot find module 'druxt-entity'`, or another Druxt module
+### `Cannot find module '@druxt/menu'`, or another Druxt module
 
-Install the Druxt modules `nuxt.config.js` lists, or Druxt Site, which adds
-them, as the [Quick start](../README.md#quick-start) shows.
+Install the Druxt modules `nuxt.config.ts` lists, as the
+[Install](../README.md#install) section shows. The module installs
+`@druxt/core`, `@druxt/entity` and `@druxt/router` itself.
 
 ## A page
 
@@ -36,14 +38,7 @@ opened. A page without an alias is at `/page/<id>`.
 The page could not be loaded: the UUID is wrong, the page is unpublished, or
 the role your site reads as can't view it. In development, Druxt's debug
 message shows the status, such as `404: Not Found` or `403: Forbidden`. In
-production, the page renders an empty element, and the response status
-doesn't change. A path DruxtRouter can't resolve gets the router's 404 instead.
-
-### The page renders on the server, then empties in the browser
-
-DruxtCanvas is the root element of a Nuxt page that has a `fetch()` of its own,
-so the two share one fetch key. Wrap DruxtCanvas in an element, as
-[Rendering a page yourself](../README.md#rendering-a-page-yourself) shows.
+production, the page renders nothing, and the response status doesn't change. A path DruxtRouter can't resolve gets the router's 404 instead.
 
 ### The page has no title or meta tags
 
@@ -61,15 +56,28 @@ needs a new build.
 
 ### A component renders nothing
 
-It has no Canvas slots and no wrapper component. In development, Druxt's debug
-message names the wrapper components it would accept. Write one, as
+It has no Canvas slots and no wrapper component. In development, Druxt's
+development tools name the wrapper components it would accept. Write one, as
 [Theming](theming.md#component-wrappers) describes.
 
 ### A wrapper isn't used
 
-Check the name Nuxt registered it under. Nuxt drops folder names that the file
-name repeats, so `components/druxt/canvas/js/DruxtCard.vue` registers as
-`DruxtCard`. See [Naming the file](theming.md#naming-the-file).
+Check the name Nuxt registered it under. Nuxt drops the folder names that the
+file name repeats at its start. See [Naming the file](theming.md#naming-the-file).
+
+A wrapper of your own for a Canvas page is named from the display Drupal has.
+Stock Drupal has no view display for Canvas pages, and a routed page renders
+through `DruxtEntityCanvasPageFull` or a site's own
+`DruxtEntityCanvasPageCanvasPageFull`. Once a site saves a `default` display
+and no `full` one, the wrappers are named from `default`. The module's listed
+wrapper then hands a routed page on to `DruxtEntityCanvasPageFull`, the site's
+own when it has one. A more specific wrapper of your own is then named for
+`default`, such as `DruxtEntityCanvasPageCanvasPageDefault`, and reads the
+`mode` prop to render the tree only for `full`.
+
+A wrapper of your own for a Canvas page needs `query.schema: false`, as
+[Your own Canvas page wrapper](../README.md#your-own-canvas-page-wrapper)
+shows.
 
 ### A wrapper's props are empty
 
@@ -78,15 +86,11 @@ Check the prop names: inputs arrive in camelCase, so `heading_text` is
 `inputs_resolved`, as [Check the site](drupal-setup.md#check-the-site)
 describes.
 
-### Inputs appear as HTML attributes
-
-The wrapper doesn't use `DruxtCanvasComponentMixin`, so the inputs it doesn't
-declare as props become attributes of its root element. Add the mixin.
-
 ### A menu, views or breadcrumb block renders nothing
 
-Its Druxt module isn't installed, so the mapping is left out of the build.
-Install Druxt Menu, Druxt Views or Druxt Breadcrumb, or Druxt Site.
+Its Druxt module isn't in the site's `modules`. Development shows a message
+that names it. Install `@druxt/menu`, `@druxt/views` or `@druxt/breadcrumb`,
+and add it to the modules.
 
 ## Warnings
 

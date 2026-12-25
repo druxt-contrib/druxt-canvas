@@ -82,6 +82,9 @@ typings/
 
 # Nuxt.js build / generate output
 .nuxt
+.output
+# The setup marker @nuxt/test-utils writes into the test app
+.nuxtrc
 dist
 
 # Gatsby files
@@ -126,3 +129,6 @@ docs-site/.docs-content
 docs-site/dist
 # The module icon the library copies in as the site mark and favicon.
 docs-site/static/icon.svg
+
+# The Druxt 2 packages, built by scripts/build-druxt.mjs.
+vendor/

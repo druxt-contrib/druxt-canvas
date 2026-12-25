@@ -1,0 +1,16 @@
+{
+  // The Nuxt module and the build and test configuration: Nuxt's node config.
+  "extends": "./test/nuxt/app/.nuxt/tsconfig.node.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": ["node"]
+  },
+  "include": [
+    "./test/nuxt/app/.nuxt/nuxt.node.d.ts",
+    "./src/module.ts",
+    "./build.config.ts",
+    "./vitest.config.ts"
+  ]
+}

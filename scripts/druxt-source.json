@@ -1,0 +1,5 @@
+{
+  "repository": "https://github.com/druxt/druxt.js",
+  "commit": "a64aa2f30575e5e92a268acef50f227ed6ff1709",
+  "packages": ["client", "core", "schema", "router", "entity"]
+}

@@ -1,0 +1,19 @@
+---
+name: Druxt 2 packages
+description: >-
+  Restores vendor/druxt/ from the cache, keyed by scripts/druxt-source.json,
+  and builds the Druxt 2 packages with scripts/build-druxt.mjs on a miss. Run
+  it after setup-node and corepack, and before npm ci.
+
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      with:
+        path: vendor/druxt
+        key: druxt-${{ hashFiles('scripts/druxt-source.json') }}
+
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: node scripts/build-druxt.mjs

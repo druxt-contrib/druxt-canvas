@@ -20,8 +20,9 @@ as every other Druxt module's.
 - **Releases go through Changesets.** A change that a user of the package
   would notice carries a changeset (`npm run changeset`). Do not write
   `CHANGELOG.md` by hand: the release writes it from `.changeset/`.
-- **The coverage floor in `jest.config.js` goes up, never down.** If a change
-  drops coverage, the change needs a test.
+- **The coverage floor in `vitest.config.ts` goes up, never down.** If a
+  change drops coverage, the change needs a test. `npm run test:coverage`
+  checks it.
 - **No AI tool is credited.** No co-author trailer naming an assistant, no
   generated-with footer, no session link, in commits, merge request
   descriptions or tracked files. The work is the author's. The commit-msg hook
@@ -46,7 +47,7 @@ and OpenCode. Where a tool has no MCP support, use
 
 | Path               | Purpose                                                                  |
 | ------------------ | ------------------------------------------------------------------------ |
-| `src/`             | The module. `index.js` is the Nuxt module, `components/` its components  |
+| `src/`             | The module. `module.ts` is the Nuxt module, `runtime/` what a site loads |
 | `test/`            | Unit tests. `test/e2e/` is Playwright, and is not run by `npm test`      |
 | `example/`         | A Nuxt application rendering saved Canvas pages, and a Drupal 11 backend |
 | `docs/`            | User documentation beyond the README, such as Drupal setup and theming   |
@@ -58,19 +59,27 @@ and OpenCode. Where a tool has no MCP support, use
 ## Commands
 
 ```bash
+node scripts/build-druxt.mjs  # the Druxt 2 packages, before npm install
 npm install          # dependencies, and enables the git hooks
-npm run build        # siroc
-npm test             # jest, coverage floor enforced
+npm run build        # nuxt-module-build
+npm test             # builds, then vitest
+npm run test:coverage  # the same, with the coverage floor enforced
+npm run typecheck    # TypeScript over the sources and the tests
 npm run lint         # every linter except prose
 npm run lint:prose   # Vale, after `npm run lint:prose:install`
-npm run example:setup  # Drupal 11 backend on SQLite, then the example's dependencies
-npm run example:dev    # the example on http://localhost:3000
-npm run test:e2e       # Playwright against the generated example, backend up
 ```
+
+The example site in `example/` still runs on Druxt 0.x, so its commands are not
+listed here.
 
 ## Toolchain
 
-Pinned in `.mise.toml`. Node is deliberately held at 16.20.1 to match what the
-module's own dependencies support; the lint tooling is pinned to versions that
-still run there. Bumping either is a deliberate, coordinated change, not a
-routine dependency update, so Renovate is configured not to offer it.
+Pinned in `.mise.toml` and `.nvmrc`. Node 24, for Nuxt 4. Bumping it is a
+deliberate, coordinated change, not a routine dependency update, so Renovate
+is configured not to offer it.
+
+The Druxt 2 packages are not on npm yet. `scripts/druxt-source.json` pins a
+commit of `druxt/druxt.js` and the packages the module needs, and
+`node scripts/build-druxt.mjs` builds them from that commit with git and
+corepack. It writes them to `vendor/druxt/`, which the `overrides` in
+`package.json` point at, and skips the build when they are already there.

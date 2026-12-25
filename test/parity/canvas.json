@@ -1,0 +1,746 @@
+{
+  "description": "Maps every 0.x unit test case to the 2.x case that covers it, or to the reason it has none. Names are 'describe case' as Vitest prints them.",
+  "rows": [
+    {
+      "x0File": "test/head.test.js",
+      "x0Case": "getHead builds the head from a page metatag field",
+      "x2File": "test/unit/head.test.ts",
+      "x2Case": "getHead builds the head from a page metatag field"
+    },
+    {
+      "x0File": "test/head.test.js",
+      "x0Case": "getHead skips what it cannot use",
+      "x2File": "test/unit/head.test.ts",
+      "x2Case": "getHead skips what it cannot use"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree canvas-page-1-home-include builds the whole tree without warnings",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree canvas-page-1-home-include builds the whole tree without warnings"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree canvas-page-2 builds the whole tree without warnings",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree canvas-page-2 builds the whole tree without warnings"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree canvas-page-3 builds the whole tree without warnings",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree canvas-page-3 builds the whole tree without warnings"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree canvas-page-3-sparse builds the whole tree without warnings",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree canvas-page-3-sparse builds the whole tree without warnings"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree nests by parent and slot, in list order",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree nests by parent and slot, in list order"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree gives each node its inputs, camelCase props and metadata",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree gives each node its inputs, camelCase props and metadata"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree nests a slot of a code component",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree nests a slot of a code component"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree nests a slot on the front page",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree nests a slot on the front page"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree never reads the stored inputs, whose markup Canvas has not filtered",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree never reads the stored inputs, whose markup Canvas has not filtered"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree places children in a slot named constructor",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree places children in a slot named constructor"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree places children in a slot named toString",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree places children in a slot named toString"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree places children in a slot named __proto__",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree places children in a slot named __proto__"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree leaves out an orphan and an item without a slot, and says why",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree leaves out an orphan and an item without a slot, and says why"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree leaves out items whose parents form a loop, with their children",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree leaves out items whose parents form a loop, with their children"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree leaves out invalid and repeated items",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree leaves out invalid and repeated items"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree accepts anything that is not a list, and no warn callback",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree accepts anything that is not a list, and no warn callback"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "buildCanvasTree does not change its input",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "buildCanvasTree does not change its input"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getInputs prefers the resolved inputs",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getInputs prefers the resolved inputs"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getInputs ignores the stored inputs",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getInputs ignores the stored inputs"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getInputs answers an empty object for anything else",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getInputs answers an empty object for anything else"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getProps camelCases the keys, and only the keys",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getProps camelCases the keys, and only the keys"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase heading_text is headingText",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase heading_text is headingText"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase is_text_centered is isTextCentered",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase is_text_centered is isTextCentered"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase level is level",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase level is level"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase label-display is labelDisplay",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase label-display is labelDisplay"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase margin_block_start is marginBlockStart",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase margin_block_start is marginBlockStart"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase double__underscore is doubleUnderscore",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase double__underscore is doubleUnderscore"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase _leading is Leading",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase _leading is Leading"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase trailing_ is trailing_",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase trailing_ is trailing_"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase before_$sign is before_$sign",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase before_$sign is before_$sign"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "camelCase takes linear time over a long separator run",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "camelCase takes linear time over a long separator run"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getComponentParts sdc.mercury.heading",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getComponentParts sdc.mercury.heading"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getComponentParts js.druxt_card",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getComponentParts js.druxt_card"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getComponentParts block.system_menu_block.main",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getComponentParts block.system_menu_block.main"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getComponentParts block.views_block.recent_pages-block_recent_pages",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getComponentParts block.views_block.recent_pages-block_recent_pages"
+    },
+    {
+      "x0File": "test/tree.test.js",
+      "x0Case": "getComponentParts undefined",
+      "x2File": "test/unit/tree.test.ts",
+      "x2Case": "getComponentParts undefined"
+    },
+    {
+      "x0File": "test/index.test.js",
+      "x0Case": "DruxtCanvasNuxtModule registers the components directory, below the site in priority",
+      "x2File": "test/unit/module.test.ts",
+      "x2Case": "the canvas module registers its seven components, sync and global",
+      "reason": "Druxt 2 registers each component by name with addComponent(), not a components directory. The entity and block wrappers rank at priority -1, below a site's own components, which the case \"a site's own %s wins over the module's\" checks for each of them."
+    },
+    {
+      "x0File": "test/index.test.js",
+      "x0Case": "DruxtCanvasNuxtModule keeps a block mapping only when its Druxt module is installed",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings the menu block, without its Druxt module renders an empty element with data-canvas-uuid, in production",
+      "reason": "Druxt 2 registers every block wrapper, and the wrapper finds its Druxt component when it renders. Without the module it renders an empty element, with a message in development, for each block in turn."
+    },
+    {
+      "x0File": "test/index.test.js",
+      "x0Case": "DruxtCanvasNuxtModule keeps a site's own block wrapper whatever is installed",
+      "x2File": "test/unit/module.test.ts",
+      "x2Case": "the canvas module a site's own DruxtCanvasBlockSystemMenuBlock wins over the module's",
+      "reason": "The same case runs for each entity and block wrapper."
+    },
+    {
+      "x0File": "test/index.test.js",
+      "x0Case": "DruxtCanvasNuxtModule keeps every block mapping when every Druxt module is installed",
+      "x2File": "test/unit/module.test.ts",
+      "x2Case": "the canvas module registers a block wrapper for each block mapping, from its own file"
+    },
+    {
+      "x0File": "test/index.test.js",
+      "x0Case": "DruxtCanvasNuxtModule exports",
+      "x2File": "test/unit/module.test.ts",
+      "x2Case": "the runtime entry exports the tree, head and block helpers and the wrapper props",
+      "reason": "The helpers moved to @druxt-contrib/canvas/runtime, and the module is the package's default export. hasComponent, renderBlock and renderDebug have no counterpart: a block wrapper renders through an internal helper, and DruxtDebug comes from @druxt/core."
+    },
+    {
+      "x0File": "test/index.test.js",
+      "x0Case": "DruxtCanvasNuxtModule every export resolves",
+      "x2File": "test/unit/module.test.ts",
+      "x2Case": "the runtime entry every export resolves"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names sdc.mercury.heading",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names sdc.mercury.heading",
+      "reason": "The 0.x case also asserted that the component kept the name DruxtCanvasComponent while it built the names. On Druxt 2 the module name is DruxtCanvas, which the names are built from, so that half has no counterpart."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names js.druxt_card",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names js.druxt_card",
+      "reason": "The 0.x case also asserted that the component kept the name DruxtCanvasComponent while it built the names. On Druxt 2 the module name is DruxtCanvas, which the names are built from, so that half has no counterpart."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names block.system_menu_block.main",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names block.system_menu_block.main",
+      "reason": "The 0.x case also asserted that the component kept the name DruxtCanvasComponent while it built the names. On Druxt 2 the module name is DruxtCanvas, which the names are built from, so that half has no counterpart."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names block.views_block.recent_pages-block_recent_pages",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names block.views_block.recent_pages-block_recent_pages",
+      "reason": "The 0.x case also asserted that the component kept the name DruxtCanvasComponent while it built the names. On Druxt 2 the module name is DruxtCanvas, which the names are built from, so that half has no counterpart."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names with a langcode, langcode variants come in, ordered by Druxt by the number of parts",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names with a langcode, langcode variants come in, ordered by Druxt by the number of parts"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names resolves the most specific registered wrapper",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names resolves the most specific registered wrapper"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent wrapper names falls back to DruxtCanvasDefault",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent wrapper names falls back to DruxtCanvasDefault"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent props passes the inputs in camelCase, and the instance as canvas",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent props passes the inputs in camelCase, and the instance as canvas",
+      "reason": "A Druxt 2 wrapper receives only the props it declares, so undeclared inputs are not in its $attrs either, where 0.x kept them. The behaviour asserted, that they stay out of the markup, is the same."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent slots renders Canvas slots as Vue slots, nested",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent slots renders Canvas slots as Vue slots, nested",
+      "reason": "0.x asserted Druxt's debug message for each card inside the wrapper div elements of Nuxt 2 markup. The test app is built for production, where import.meta.dev is false. The component has no code that depends on the mode. The cards, with no wrapper and no slots, render nothing. The order of the cards is asserted by 'DruxtCanvasComponent slots renders the nested instances in their order', with a card wrapper."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent slots the default slot is the slots in turn, for a code component",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent slots the default slot is the slots in turn, for a code component"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent slots a Canvas slot named default is the default slot",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent slots a Canvas slot named default is the default slot",
+      "reason": "0.x called the slots hook with a fake render function. The 2.x case renders the instance with a wrapper and without one."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper renders its default output, its Canvas slots in order, in development",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent a component without a wrapper renders its default output, its Canvas slots in order, in place",
+      "reason": "0.x asserted the text inside the two div elements Nuxt 2 rendered around a module. On Druxt 2 the slots render in place, with no element around them, and the case asserts that markup. The test app is built for production, where import.meta.dev is false. The component has no code that depends on the mode."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper renders its default output, its Canvas slots in order, in production",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent a component without a wrapper renders its default output, its Canvas slots in order, in place",
+      "reason": "0.x asserted the text inside the two div elements Nuxt 2 rendered around a module. On Druxt 2 the slots render in place, with no element around them, and the case asserts that markup."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper renders a Canvas slot named constructor",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent a component without a wrapper renders a Canvas slot named constructor"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper renders a Canvas slot named toString",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent a component without a wrapper renders a Canvas slot named toString"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper renders a Canvas slot named __proto__",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent a component without a wrapper renders a Canvas slot named __proto__"
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper with no slots, shows the Druxt debug message naming the wrapper options, in development",
+      "x2File": null,
+      "x2Case": null,
+      "reason": "The test app is built for production, where import.meta.dev is false. The component has no code that depends on the mode. In development, useDruxtModule() itself renders DruxtDebug with the summary 'Missing default slot' and the props as its JSON, and reports the candidate names to the Druxt development tools. The message renders inline only with druxt.develMessages set to 'inline'. That is @druxt/core's behaviour, with no code of this package's, so it is left to @druxt/core's tests."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper with no slots, renders an empty element in production",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponent a component without a wrapper with no slots, renders nothing, in production",
+      "reason": "0.x rendered an empty div. A Druxt 2 module with no wrapper and nothing to render renders no element at all."
+    },
+    {
+      "x0File": "test/components/DruxtCanvasComponent.test.js",
+      "x0Case": "DruxtCanvasComponent a component without a wrapper renders the pending wrapper element while fetching",
+      "x2File": null,
+      "x2Case": null,
+      "reason": "It asserted the element Nuxt 2's $fetchState rendered. A Druxt 2 module renders a comment until its data resolves, which is @druxt/core's behaviour, with no code of this package's."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas fetches the page through the Druxt store and renders its tree",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas fetches the page through the Druxt store and renders its tree",
+      "reason": "0.x also asserted Druxt's development debug message for the text and button instances, and the props the 0.x block wrappers handed DruxtMenu and DruxtView. The test app is built for production, where import.meta.dev is false. In development, useDruxtModule() reports a missing wrapper itself, which is @druxt/core's behaviour. The 2.x case registers plain menu and view wrappers and asserts the order of the roots. The block wrappers have their own cases in test/nuxt/blocks.test.ts. The vm.entity and vm.tree assertions are now assertions on the request and on what renders."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas shows no debug message in production",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas shows no debug message in production"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas renders the children of a component without a wrapper, in production",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas renders the children of a component without a wrapper, in production",
+      "reason": "0.x passed the page as value. On Druxt 2 it is modelValue."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas accepts an already fetched resource",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas accepts an already fetched resource",
+      "reason": "0.x passed the page as value. On Druxt 2 it is modelValue."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas renders nothing without a uuid or a resource",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas renders nothing without a uuid or a resource",
+      "reason": "0.x asserted an empty vm.tree. The 2.x case asserts that nothing renders and that no error is set."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas shows the fetch error",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas shows the fetch error",
+      "reason": "0.x asserted DruxtDebug with the error's text, in development. The test app is built for production, where import.meta.dev is false. There, a failed Druxt 2 module renders a comment, and the case asserts the module's error and its 404 status. In development, useDruxtModule() renders DruxtDebug with the error's message, which is @druxt/core's behaviour."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas offers page wrappers by entity type and bundle",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas offers page wrappers by entity type and bundle",
+      "reason": "0.x read the names from getModuleComponents(). The 2.x case reads the candidate names the module resolved, from its data."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas gives one slot per root instance",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas gives one slot per root instance",
+      "reason": "0.x called the slots hook with a fake render function. The 2.x case reads the slot names a page wrapper receives."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas warns about left out instances in development only",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas leaves out an orphaned instance, and warns nothing in production",
+      "reason": "The test app is built for production, where import.meta.dev is false. The 2.x case asserts the instance is left out and that nothing is logged in production. The warning's text is asserted by 'development warnings warnLeftOut names the instance, the reason and the page', which calls the function the component calls in development."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas fetches the page in its language",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas fetches the page in its language"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas fetches the page in the route's language without a langcode",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas fetches the page in the route's language without a langcode",
+      "reason": "0.x mocked $route. The 2.x case mounts on a route whose meta has the langcode, which useDruxtModule() reads."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas refetches when the uuid changes",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas refetches when the uuid or the type changes"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas fails the fetch when the store answers with nothing",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas fails the fetch when the store answers with nothing",
+      "reason": "0.x asserted no statusCode and an axios-style response. A Druxt 2 module's error is a Nuxt error, whose status is 500 when the store gave none, and core reads no response from it."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas fails the fetch when the store answers with an empty object",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas fails the fetch when the store answers with an empty object",
+      "reason": "0.x asserted no statusCode and an axios-style response. A Druxt 2 module's error is a Nuxt error, whose status is 500 when the store gave none, and core reads no response from it."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas fails the fetch when the store answers with an error",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas fails the fetch when the store answers with an error",
+      "reason": "0.x also asserted an axios-style response with the status. A Druxt 2 module's error is a Nuxt error with the statusCode, and core reads no response from it."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a response that arrives late is dropped when the uuid has changed since",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a response that arrives late is dropped when the uuid has changed since"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a response that arrives late is dropped when the type has changed since",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a response that arrives late is dropped when the type has changed since"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a response that arrives late is dropped when it fails after the uuid has changed",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a response that arrives late is dropped when it fails after the uuid has changed"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a response that arrives late fails the fetch when it fails for the current uuid",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a response that arrives late fails the fetch when it fails for the current uuid",
+      "reason": "0.x called fetchData() directly. The 2.x case reads the module's error."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a response that arrives late is dropped when a resource has been given since",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a response that arrives late is dropped when a resource has been given since",
+      "reason": "0.x gave the page as value. On Druxt 2 it is modelValue."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas head is set from metatag when the page is the current route",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas head is set from metatag when the page is the current route",
+      "reason": "0.x asserted the canonical link from metatag. The router's canonical is on by default and replaces it, so this case leaves it out; 'DruxtCanvas head leaves out the metatag canonical when the router sets one, and keeps it when the router doesn't' asserts both. The route is resolved by the real router store, for page 3, whose router fixture exists. Tags are read by key, not hid."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas head is not set for a page that is not the current route",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas head is not set for a page that is not the current route"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas head follows the metatags prop",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas head follows the metatags prop"
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas head is not set without DruxtRouter in the store",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas head is not set without a route in the router store",
+      "reason": "The router store always exists on Druxt 2, as the module installs @druxt/router. The case is a store with no active route."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas head is not set before the page has loaded",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas head is not set before the page has loaded",
+      "reason": "The 2.x case also asserts the head once the page has loaded."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a page inside itself is not rendered, and says so in development",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a page inside itself is not rendered",
+      "reason": "The test app is built for production, where import.meta.dev is false. The 2.x case asserts the page inside renders no tree, sets no head and logs nothing in production. The warning's text is asserted by 'development warnings warnRecursion names the page, in development only'. 0.x read vm.isRecursive and vm.tree; 2.x reads what the page wrapper receives and the page ids a component below injects."
+    },
+    {
+      "x0File": "test/components/DruxtCanvas.test.js",
+      "x0Case": "DruxtCanvas a page inside itself another page inside a page is rendered",
+      "x2File": "test/nuxt/canvas.test.ts",
+      "x2Case": "DruxtCanvas a page inside itself another page inside a page is rendered"
+    },
+    {
+      "x0File": "test/mixin.test.js",
+      "x0Case": "DruxtCanvasComponentMixin provides the canvas prop, and keeps undeclared inputs out of the markup",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponentMixin provides the canvas prop, and keeps undeclared inputs out of the markup"
+    },
+    {
+      "x0File": "test/mixin.test.js",
+      "x0Case": "DruxtCanvasComponentMixin defaults canvas to an empty object",
+      "x2File": "test/nuxt/canvas-component.test.ts",
+      "x2Case": "DruxtCanvasComponentMixin defaults canvas to an empty object"
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPageFull DruxtEntity renders a canvas_page resource through it in the full view mode",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPageFull DruxtEntity renders a canvas_page resource through it in the full view mode",
+      "reason": "0.x listed the candidates of getModuleComponents() on the instance; 2.x reads the wrapper DruxtEntity resolved, and its candidates, from the Nuxt payload. Druxt 2 offers no DruxtEntityFullView candidate."
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPageFull hands the fetched resource to DruxtCanvas, so it is fetched once",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPageFull hands the fetched resource to DruxtCanvas, so it is fetched once",
+      "reason": "0.x counted druxt/getResource dispatches on a mocked Vuex store and four debug details elements; 2.x counts getResource calls on the real Druxt store and requests to the fake Drupal, and asserts the page's heading renders and no debug element does, as production renders a component without a wrapper as nothing."
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPageFull a DruxtRouter route reaches DruxtCanvas: the front page",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPageFull a DruxtRouter route reaches DruxtCanvas: the front page",
+      "reason": "0.x resolved the route with a druxt-router instance and read vm.setsHead and head(); 2.x mounts DruxtRouter on the route, which resolves it through the router store, and asserts the head holds the metatag field's title."
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPageFull a DruxtRouter route reaches DruxtCanvas: a page by its alias",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPageFull a DruxtRouter route reaches DruxtCanvas: a page by its alias",
+      "reason": "As the front page case."
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPageFull renders the front page tree with its nested slot",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPageFull renders the front page tree with its nested slot"
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPage DruxtEntity renders a canvas_page resource in the default view mode as a link",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPage DruxtEntity renders a canvas_page resource in the default view mode as a link"
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPage DruxtEntity renders a canvas_page resource in the teaser view mode as a link",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPage DruxtEntity renders a canvas_page resource in the teaser view mode as a link"
+    },
+    {
+      "x0File": "test/components/DruxtEntityCanvasPage.test.js",
+      "x0Case": "DruxtEntityCanvasPage links to the Drupal path without an alias, and renders the title alone without either",
+      "x2File": "test/nuxt/entity-canvas-page.test.ts",
+      "x2Case": "DruxtEntityCanvasPage links to the Drupal path without an alias, and renders the title alone without either"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings hasComponent answers false for a component with no options",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings the menu block, without its Druxt module renders an empty element with data-canvas-uuid, in production",
+      "reason": "hasComponent() is gone: 2.x resolves the Druxt component by name at render with resolveDynamicComponent(), as @druxt/blocks does. The cases for each block without its Druxt module assert what hasComponent() decided, for the menu, views and breadcrumb blocks."
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings menu block renders DruxtMenu through wrapper resolution, with the block settings as props",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings menu block renders DruxtMenu through wrapper resolution, with the block settings as props"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings menu block a site wrapper for one menu wins",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings menu block a site wrapper for one menu wins"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings menu block the mapping wins over DruxtCanvasDefault",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings menu block the mapping wins over DruxtCanvasDefault"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings menu block shows the label when the block displays it",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings menu block shows the label when the block displays it"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings menu block does not render a block that starts below the first level",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings menu block does not render a block that starts below the first level",
+      "reason": "The test app is built for production, where import.meta.dev is false. The test mocks renderCanvasBlock() to receive true for dev, which is the value the wrapper passes in development, and reads the message from the DruxtDebug component's summary prop, as DruxtDebug renders nothing in a production build."
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings menu block without druxt-menu, says so in development",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings menu block without @druxt/menu, says so in development",
+      "reason": "The test app is built for production, where import.meta.dev is false. The test mocks renderCanvasBlock() to receive true for dev, which is the value the wrapper passes in development, and reads the message from the DruxtDebug component's summary prop, as DruxtDebug renders nothing in a production build."
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block renders DruxtView through wrapper resolution, with the view and display ids",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings views block renders DruxtView through wrapper resolution, with the view and display ids"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block the views label replaces the label",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings views block the views label replaces the label"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block shows the block label when there is no views label",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings views block shows the block label when there is no views label"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block shows no heading for a visible label that is empty",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings views block shows no heading for a visible label that is empty"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block says so when there is no component id",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings views block says so when there is no component id",
+      "reason": "The test app is built for production, where import.meta.dev is false. The test mocks renderCanvasBlock() to receive true for dev, which is the value the wrapper passes in development, and reads the message from the DruxtDebug component's summary prop, as DruxtDebug renders nothing in a production build."
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block says so when the component id names no view",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings views block says so when the component id names no view",
+      "reason": "The test app is built for production, where import.meta.dev is false. The test mocks renderCanvasBlock() to receive true for dev, which is the value the wrapper passes in development, and reads the message from the DruxtDebug component's summary prop, as DruxtDebug renders nothing in a production build."
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings breadcrumb block renders DruxtBreadcrumb through wrapper resolution",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings breadcrumb block renders DruxtBreadcrumb through wrapper resolution"
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings breadcrumb block without druxt-breadcrumb, says so in development",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings breadcrumb block without @druxt/breadcrumb, says so in development",
+      "reason": "The test app is built for production, where import.meta.dev is false. The test mocks renderCanvasBlock() to receive true for dev, which is the value the wrapper passes in development, and reads the message from the DruxtDebug component's summary prop, as DruxtDebug renders nothing in a production build."
+    },
+    {
+      "x0File": "test/components/blocks.test.js",
+      "x0Case": "Canvas block mappings views block without druxt-views, renders an empty element in production",
+      "x2File": "test/nuxt/blocks.test.ts",
+      "x2Case": "Canvas block mappings the views block, without its Druxt module renders an empty element with data-canvas-uuid, in production",
+      "reason": "0.x mounted the wrapper with no uuid, so its element had no data-canvas-uuid. 2.x mounts the instance, so the empty element carries the instance's uuid."
+    }
+  ]
+}

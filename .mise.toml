@@ -9,14 +9,14 @@
 [tools]
 # PHP for the example backend (example/drupal, Drupal 11); Node for the module.
 php = "8.4"
-node = "16.20.1"
+node = "24.18.0"
 
 [tasks.install]
 description = "Install dependencies with the manager package.json declares"
 run = "corepack enable && corepack prepare --activate && npm ci"
 
 [tasks.build]
-description = "Build the module with siroc"
+description = "Build the module with nuxt-module-build"
 run = "npm run build"
 
 [tasks.lint]

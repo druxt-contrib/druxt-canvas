@@ -1,23 +1,28 @@
 {
   "name": "druxt-canvas-example",
   "version": "0.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "start": "nuxt start"
+    "preview": "nuxt preview"
   },
   "dependencies": {
     "@druxt-contrib/canvas": "file:../..",
-    "consola": "2.15.3",
-    "druxt": "^0.26.0",
-    "druxt-entity": "^0.30.0",
-    "druxt-router": "^0.33.0",
-    "nuxt": "2.15.8"
+    "@druxt/core": "file:../../vendor/druxt/druxt-core.tgz",
+    "@druxt/entity": "file:../../vendor/druxt/druxt-entity.tgz",
+    "@druxt/router": "file:../../vendor/druxt/druxt-router.tgz",
+    "nuxt": "4.7.1",
+    "vue": "3.5.48"
   },
-  "private": true,
-  "packageManager": "npm@8.19.4",
-  "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "7.21.11"
-  }
+  "overrides": {
+    "@druxt/client": "file:../../vendor/druxt/druxt-client.tgz",
+    "@druxt/core": "file:../../vendor/druxt/druxt-core.tgz",
+    "@druxt/entity": "file:../../vendor/druxt/druxt-entity.tgz",
+    "@druxt/router": "file:../../vendor/druxt/druxt-router.tgz",
+    "@druxt/schema": "file:../../vendor/druxt/druxt-schema.tgz"
+  },
+  "packageManager": "npm@11.16.0"
 }

@@ -16,8 +16,8 @@ mise trust
 # database.
 echo "Installing build tooling and image libraries..."
 sudo apt-get update -qq > /dev/null
-# python3-setuptools: trixie's Python 3.13 has no distutils, and the node-gyp
-# bundled with Node 16's npm still imports it when vue-jest's deasync builds.
+# python3-setuptools: trixie's Python 3.13 has no distutils, which an older
+# node-gyp imports when a dependency builds native code.
 sudo apt-get install -y -qq python3 python3-setuptools build-essential sqlite3 libjpeg-dev libpng-dev libwebp-dev libfreetype-dev zlib1g-dev > /dev/null
 
 CONF_DIR=$(php --ini | grep 'Scan for additional .ini files' | sed 's/.*: *//')
@@ -43,6 +43,11 @@ tar -xzf "$PHP_SRC_TMP/php-src.tar.gz" -C "$PHP_SRC_TMP/gd" --strip-components=3
 echo 'extension=gd' | sudo tee "$CONF_DIR/gd.ini" > /dev/null
 php -r "exit(extension_loaded('gd') && extension_loaded('pdo_sqlite') ? 0 : 1);" || { echo "gd or pdo_sqlite is not loaded" >&2; exit 1; }
 
+# Druxt 2 is not on npm yet, and npm install takes its packages from
+# vendor/druxt/, so they are built first.
+echo "Building the Druxt 2 packages..."
+node scripts/build-druxt.mjs
+
 echo "Installing dependencies..."
 npm install
 
@@ -54,7 +59,7 @@ echo "Installing the Playwright browser for the end-to-end tests..."
 case "$(uname -m)" in aarch64 | arm64) PLAYWRIGHT_ARCH=arm64 ;; *) PLAYWRIGHT_ARCH=x64 ;; esac
 PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="ubuntu24.04-$PLAYWRIGHT_ARCH" npx playwright install --with-deps chromium > /dev/null
 
-echo "Building the module, which the example links to by path..."
+echo "Building the module, which the example installs as a copy..."
 npm run build
 
 echo "Provisioning and starting the example backend, then installing the example..."

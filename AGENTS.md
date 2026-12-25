@@ -67,10 +67,10 @@ npm run test:coverage  # the same, with the coverage floor enforced
 npm run typecheck    # TypeScript over the sources and the tests
 npm run lint         # every linter except prose
 npm run lint:prose   # Vale, after `npm run lint:prose:install`
+npm run example:setup  # Drupal 11 backend on SQLite, then the example's dependencies
+npm run example:dev    # the example on http://localhost:3000
+npm run test:e2e       # Playwright against the generated example, backend up
 ```
-
-The example site in `example/` still runs on Druxt 0.x, so its commands are not
-listed here.
 
 ## Toolchain
 

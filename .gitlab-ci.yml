@@ -321,12 +321,6 @@ example:generate:
   extends: .php-node
   stage: build
   needs: [druxt]
-  # The example runs on Nuxt 2 until the next pull request ports it, and this
-  # module cannot load there. The job runs once example/nuxt/nuxt.config.ts,
-  # the Nuxt 4 example's config, exists.
-  rules:
-    - exists:
-        - example/nuxt/nuxt.config.ts
   variables:
     WEBSERVER_HOST: '127.0.0.1'
     WEBSERVER_PORT: '8888'
@@ -337,8 +331,13 @@ example:generate:
     - npm run build
     - section_end "module"
     - section_start "backend" "Provisioning and starting the example backend"
-    - npm run example:assemble && npm run example:provision && npm run example:start
-    - . ./example/.env && curl -sf "${BASE_URL}/jsonapi" | grep -q '"jsonapi"'
+    # One command a line: in a list joined by &&, a failure that is not the
+    # last command does not stop the job.
+    - npm run example:assemble
+    - npm run example:provision
+    - npm run example:start
+    - . ./example/.env
+    - curl -sf "${BASE_URL}/jsonapi" | grep -q '"jsonapi"'
     - section_end "backend"
     - section_start "generate" "Generating the example"
     - npm run example:install
@@ -358,6 +357,12 @@ example:generate:
     VISUAL_RESULTS_DIR: test-results
   before_script:
     - !reference [default, before_script]
+    # The image's own Node is older than the package allows, and its npm reads
+    # the lock file differently. Node comes from .nvmrc, and npm from corepack.
+    - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash > /dev/null 2>&1
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use && nvm install > /dev/null && nvm use > /dev/null
+    - corepack enable && corepack prepare --activate
+    - node --version && npm --version
     # Nothing here needs an install script: the tests run Playwright against a
     # static server, so install scripts are skipped.
     - npm ci --cache .npm --prefer-offline --ignore-scripts
@@ -371,15 +376,74 @@ test:e2e:
   extends: .playwright
   stage: test
   needs: [druxt, example:generate]
-  # The example runs on Nuxt 2 until the next pull request ports it, and this
-  # module cannot load there. The job runs once example/nuxt/nuxt.config.ts,
-  # the Nuxt 4 example's config, exists.
-  rules:
-    - exists:
-        - example/nuxt/nuxt.config.ts
   script:
     - section_start "e2e" "Running end-to-end tests against the generated example"
     - npm run test:e2e
+    - section_end "e2e"
+  artifacts:
+    when: on_failure
+    paths:
+      - test-results/
+      - playwright-report/
+    expire_in: 1 week
+
+# The server build renders each page on request, so these cases read what the
+# generated example cannot show: the first response, hydration with no request
+# to Drupal, and a client navigation. They need the backend up while they run,
+# so the job provisions one of its own, as example:generate does.
+#
+# The job runs in Playwright's image, which has the browser, and installs PHP
+# from the distribution. Drupal needs SQLite 3.45 or later, which that image's
+# distribution has and Debian 12 does not.
+test:e2e:server:
+  image: mcr.microsoft.com/playwright:v1.49.1-noble
+  interruptible: true
+  stage: test
+  needs: [druxt]
+  cache:
+    key: php-8.3-composer-noble
+    paths:
+      - example/drupal/vendor/
+      - .npm/
+  variables:
+    WEBSERVER_HOST: '127.0.0.1'
+    WEBSERVER_PORT: '8888'
+    PLAYWRIGHT_SERVER_URL: http://127.0.0.1:3001
+    DEBIAN_FRONTEND: noninteractive
+  before_script:
+    - !reference [default, before_script]
+    - section_start "toolchain" "Installing PHP, Composer and Node"
+    # cspell:ignore mbstring
+    - apt-get update -yqq && apt-get install -yqq git unzip sqlite3 php-cli php-sqlite3 php-intl php-gd php-zip php-xml php-mbstring php-curl > /dev/null
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --version=2.8.6 > /dev/null
+    - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash > /dev/null 2>&1
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use && nvm install > /dev/null && nvm use > /dev/null
+    - node --version && php --version | head -1 && sqlite3 --version
+    - section_end "toolchain"
+  script:
+    - section_start "module" "Building the module"
+    - corepack enable && corepack prepare --activate
+    - npm ci --cache .npm --prefer-offline
+    - npm run build
+    - section_end "module"
+    - section_start "backend" "Provisioning and starting the example backend"
+    # One command a line: in a list joined by &&, a failure that is not the
+    # last command does not stop the job.
+    - npm run example:assemble
+    - npm run example:provision
+    - npm run example:start
+    - . ./example/.env
+    - curl -sf "${BASE_URL}/jsonapi" | grep -q '"jsonapi"'
+    - section_end "backend"
+    - section_start "server" "Building and starting the example's server"
+    - npm run example:install
+    - npm --prefix example/nuxt run build
+    - test -f example/nuxt/.output/server/index.mjs
+    - HOST=127.0.0.1 PORT=3001 node example/nuxt/.output/server/index.mjs &
+    - bash scripts/wait-for-server.sh "$PLAYWRIGHT_SERVER_URL/" 60
+    - section_end "server"
+    - section_start "e2e" "Running end-to-end tests against the server build"
+    - npx playwright test --project server
     - section_end "e2e"
   artifacts:
     when: on_failure
@@ -408,14 +472,7 @@ visual:
   extends: .playwright
   stage: visual
   needs: [druxt, example:generate]
-  # The example runs on Nuxt 2 until the next pull request ports it, and
-  # example:generate runs once example/nuxt/nuxt.config.ts exists. The 0.x
-  # example's config is there only before then, so this job is never created
-  # without the job it needs.
   rules:
-    - exists:
-        - example/nuxt/nuxt.config.js
-      when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
       exists:
         - test/e2e/__snapshots__/**/*.png
@@ -441,12 +498,8 @@ visual:update:
   extends: .playwright
   stage: visual
   needs: [druxt, example:generate]
-  # The example runs on Nuxt 2 until the next pull request ports it: as for
-  # example:generate, which this job needs.
   rules:
-    - exists:
-        - example/nuxt/nuxt.config.ts
-      when: manual
+    - when: manual
       allow_failure: true
   script:
     - section_start "visual-update" "Regenerating visual baselines"
@@ -474,12 +527,8 @@ preview:live:
     PREVIEW_DIR: example/nuxt/.output/public
     PREVIEW_KEEP_ALIVE_MINUTES: '55'
     PREVIEW_LABEL: 'Example application'
-  # The example runs on Nuxt 2 until the next pull request ports it: as for
-  # example:generate, which this job needs.
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-      exists:
-        - example/nuxt/nuxt.config.ts
       when: manual
       allow_failure: true
   script:

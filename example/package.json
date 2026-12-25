@@ -1,0 +1,5 @@
+{
+  "name": "druxt-canvas-example-root",
+  "private": true,
+  "description": "Stops Node resolving @druxt-contrib/canvas from example/nuxt to the repository's own package. The example loads the copy npm installs in nuxt/node_modules."
+}

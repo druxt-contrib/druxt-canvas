@@ -37,12 +37,12 @@ cat <<EOF
 
 DruxtCanvas
   npm run build         Build the module
-  npm test              Unit tests, with the coverage floor enforced
+  npm run test:coverage Unit tests, with the coverage floor enforced
   npm run lint          Every linter except prose
   npm run lint:prose    Vale, after \`npm run lint:prose:install\`
 
 Example application, backend: ${backend}
-  npm run example:dev   Nuxt on http://localhost:3000 with the module linked
+  npm run example:dev   Nuxt on http://localhost:3000, with the built module
   npm run test:e2e      Playwright against the example
   npm run example:info  Backend details; example:stop and example:start
 

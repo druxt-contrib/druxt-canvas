@@ -7,12 +7,17 @@
 # in step: nothing on the GitHub side lints that workflow, so lint:yaml here
 # runs actionlint over it in return.
 #
+# The Druxt 2 packages are not on npm yet. The druxt job builds them from the
+# commit of druxt/druxt.js that scripts/druxt-source.json pins, once per pin,
+# and every job that installs takes its vendor/druxt/ as an artifact.
+#
 # Secret scanning is gitleaks, not GitLab's Security/Secret-Detection template.
 # That template is an Ultimate-tier feature: on a non-Ultimate instance the
 # include produces no job at all, so the configuration reads as coverage while
 # scanning nothing.
 
 stages:
+  - prepare
   - lint
   - build
   - test
@@ -33,18 +38,45 @@ default:
     - 'section_start() { local n="$1" t="${2:-$1}"; printf "\e[0Ksection_start:%s:%s\r\e[0K%s\n" "$(date +%s)" "$n" "$t"; }'
     - 'section_end() { printf "\e[0Ksection_end:%s:%s\r\e[0K\n" "$(date +%s)" "$1"; }'
 
+# The Druxt 2 packages, built by scripts/build-druxt.mjs into vendor/druxt/,
+# where the overrides in package.json point. The cache is keyed by the pin: a
+# new pin builds once, and the script skips the build when the cached tarballs
+# are from the pinned commit. Every job that installs needs this one.
+druxt:
+  image: node:24.18.0
+  stage: prepare
+  interruptible: true
+  needs: []
+  cache:
+    key:
+      files:
+        - scripts/druxt-source.json
+      prefix: druxt
+    paths:
+      - vendor/druxt/
+  script:
+    - section_start "druxt" "Building the Druxt 2 packages"
+    - corepack enable
+    - node scripts/build-druxt.mjs
+    - section_end "druxt"
+  artifacts:
+    paths:
+      - vendor/druxt/
+    expire_in: 1 week
+
 # Shared Node setup. `corepack prepare --activate` reads the packageManager
 # field rather than naming a manager here, so this block is identical in every
 # repository whatever it installs with. The cache is keyed by the lockfile
 # hash: a dependency bump misses once and hits thereafter.
 .node:
-  image: node:16.20.1
+  image: node:24.18.0
   interruptible: true
+  needs: [druxt]
   cache:
     key:
       files:
         - package-lock.json
-      prefix: node-16.20.1
+      prefix: node-24.18.0
     paths:
       - .npm/
   before_script:
@@ -53,7 +85,7 @@ default:
     - corepack prepare --activate
     - npm ci --cache .npm --prefer-offline
 
-# PHP for the example's Drupal 11 backend, with Node 16 alongside for the
+# PHP for the example's Drupal 11 backend, with Node alongside for the
 # generate step that needs both running at once.
 .php-node:
   image: php:8.4
@@ -66,9 +98,7 @@ default:
   before_script:
     - !reference [default, before_script]
     - section_start "toolchain" "Installing PHP extensions, Composer and Node"
-    # python3-setuptools: this image's Python has no distutils, and the node-gyp
-    # bundled with Node 16's npm still imports it when vue-jest's deasync builds.
-    - apt-get update -yqq && apt-get install -yqq git unzip sqlite3 libsqlite3-dev libzip-dev libicu-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libonig-dev libxml2-dev python3 python3-setuptools build-essential > /dev/null
+    - apt-get update -yqq && apt-get install -yqq git unzip sqlite3 libsqlite3-dev libzip-dev libicu-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libonig-dev libxml2-dev python3 build-essential > /dev/null
     - docker-php-ext-configure gd --with-freetype --with-jpeg > /dev/null
     - docker-php-ext-install -j"$(nproc)" pdo_sqlite intl gd zip opcache > /dev/null
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --version=2.8.6 > /dev/null
@@ -141,6 +171,7 @@ lint:yaml:
   stage: lint
   image: python:3.12-slim
   interruptible: true
+  needs: []
   variables:
     ACTIONLINT_VERSION: '1.7.12'
     ACTIONLINT_SHA256: '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'
@@ -178,9 +209,10 @@ lint:commit:
 # file may credit an AI tool as author, co-author or generator. Full history,
 # because the range is the merge request's own and its base has to be present.
 lint:attribution:
-  image: node:16.20.1
+  image: node:24.18.0
   stage: lint
   interruptible: true
+  needs: []
   variables:
     GIT_DEPTH: 0
   script:
@@ -191,9 +223,10 @@ lint:attribution:
 # Project voice over the markdown a change touches, its commit messages and the
 # merge request description. The changesets README and the Drupal scaffold are third-party text.
 lint:prose:
-  image: node:16.20.1
+  image: node:24.18.0
   stage: lint
   interruptible: true
+  needs: []
   variables:
     GIT_DEPTH: 0
     PROSE_LINT_GLOB: "!{.changeset,example/drupal}/**"
@@ -211,17 +244,27 @@ lint:prose:
 # --- Test ---
 #
 
-test:unit:
+build:
   extends: .node
-  stage: test
-  needs: []
+  stage: build
   script:
     - section_start "build" "Building the module"
     - npm run build
+    - test -f dist/module.mjs
     - section_end "build"
-    - section_start "jest" "Running unit tests"
-    - JEST_JUNIT_OUTPUT_DIR=reports/junit npm test -- --reporters=default --reporters=jest-junit --runInBand
-    - section_end "jest"
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# `npm test` builds first, so the module tests load the module as it is now.
+test:unit:
+  extends: .node
+  stage: test
+  script:
+    - section_start "vitest" "Building and running unit tests, with coverage"
+    - npm run test:coverage -- --reporter=default --reporter=junit --outputFile.junit=reports/junit/junit.xml
+    - section_end "vitest"
   artifacts:
     when: always
     reports:
@@ -233,23 +276,20 @@ test:unit:
   # visible to a reviewer who was never going to open the job log.
   coverage: '/All files\s*\|\s*([\d.]+)/'
 
-# The same tests on the oldest Druxt release the peer ranges admit, so a range
-# can't claim a release the module no longer works with.
-test:unit:lowest:
+# The runtime sources, the module and its build and test configuration, and
+# the tests, against the types Nuxt generates for the component tests' app.
+# No build first: that app installs this module from its source.
+test:typecheck:
   extends: .node
   stage: test
-  needs: []
   script:
-    - specs=$(node scripts/lowest-peers.mjs)
-    - echo "Testing against $specs"
-    # shellcheck disable=SC2086
-    - npm install --no-save --no-audit --no-fund $specs
-    - npm test -- --runInBand
+    - section_start "typecheck" "Typechecking the sources and the tests"
+    - npm run typecheck
+    - section_end "typecheck"
 
 test:pack:
   extends: .node
   stage: test
-  needs: []
   script:
     - section_start "build" "Building the module"
     - npm run build
@@ -261,9 +301,11 @@ test:pack:
     - npm pack
     - mkdir -p "$CI_PROJECT_DIR/pack-check" && mv ./*.tgz "$CI_PROJECT_DIR/pack-check/pkg.tgz"
     - cd "$CI_PROJECT_DIR/pack-check" && npm init -y > /dev/null
-    - npm install ./pkg.tgz --legacy-peer-deps --no-audit --no-fund
+    # The same overrides as the package's own, as npm has no Druxt 2 yet.
+    - for f in "$CI_PROJECT_DIR"/vendor/druxt/druxt-*.tgz; do n=$(basename "$f" .tgz); npm pkg set "overrides.@druxt/${n#druxt-}=file:$f"; done
+    - npm install ./pkg.tgz nuxt@^4.4.4 --no-audit --no-fund
     - PKG=$(node -p "require('$CI_PROJECT_DIR/package.json').name")
-    - MAIN=$(node -p "require('$CI_PROJECT_DIR/package.json').main || 'index.js'")
+    - MAIN=$(node -p "require('$CI_PROJECT_DIR/package.json').exports['.'].import")
     - test -f "node_modules/$PKG/$MAIN"
     - section_end "pack"
 
@@ -278,7 +320,13 @@ test:pack:
 example:generate:
   extends: .php-node
   stage: build
-  needs: []
+  needs: [druxt]
+  # The example runs on Nuxt 2 until the next pull request ports it, and this
+  # module cannot load there. The job runs once example/nuxt/nuxt.config.ts,
+  # the Nuxt 4 example's config, exists.
+  rules:
+    - exists:
+        - example/nuxt/nuxt.config.ts
   variables:
     WEBSERVER_HOST: '127.0.0.1'
     WEBSERVER_PORT: '8888'
@@ -295,11 +343,11 @@ example:generate:
     - section_start "generate" "Generating the example"
     - npm run example:install
     - npm run example:generate
-    - test -f example/nuxt/dist/index.html
+    - test -f example/nuxt/.output/public/index.html
     - section_end "generate"
   artifacts:
     paths:
-      - example/nuxt/dist/
+      - example/nuxt/.output/public/
     expire_in: 1 week
 
 .playwright:
@@ -310,9 +358,8 @@ example:generate:
     VISUAL_RESULTS_DIR: test-results
   before_script:
     - !reference [default, before_script]
-    # This image ships a newer Node than the project's, and vue-jest's deasync
-    # cannot build against it. Nothing here needs a native module: the tests
-    # run Playwright against a static server, so install scripts are skipped.
+    # Nothing here needs an install script: the tests run Playwright against a
+    # static server, so install scripts are skipped.
     - npm ci --cache .npm --prefer-offline --ignore-scripts
     - npm run serve &
     - bash scripts/wait-for-server.sh
@@ -323,7 +370,13 @@ example:generate:
 test:e2e:
   extends: .playwright
   stage: test
-  needs: [example:generate]
+  needs: [druxt, example:generate]
+  # The example runs on Nuxt 2 until the next pull request ports it, and this
+  # module cannot load there. The job runs once example/nuxt/nuxt.config.ts,
+  # the Nuxt 4 example's config, exists.
+  rules:
+    - exists:
+        - example/nuxt/nuxt.config.ts
   script:
     - section_start "e2e" "Running end-to-end tests against the generated example"
     - npm run test:e2e
@@ -354,8 +407,15 @@ test:e2e:
 visual:
   extends: .playwright
   stage: visual
-  needs: [example:generate]
+  needs: [druxt, example:generate]
+  # The example runs on Nuxt 2 until the next pull request ports it, and
+  # example:generate runs once example/nuxt/nuxt.config.ts exists. The 0.x
+  # example's config is there only before then, so this job is never created
+  # without the job it needs.
   rules:
+    - exists:
+        - example/nuxt/nuxt.config.js
+      when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
       exists:
         - test/e2e/__snapshots__/**/*.png
@@ -380,9 +440,13 @@ visual:
 visual:update:
   extends: .playwright
   stage: visual
-  needs: [example:generate]
+  needs: [druxt, example:generate]
+  # The example runs on Nuxt 2 until the next pull request ports it: as for
+  # example:generate, which this job needs.
   rules:
-    - when: manual
+    - exists:
+        - example/nuxt/nuxt.config.ts
+      when: manual
       allow_failure: true
   script:
     - section_start "visual-update" "Regenerating visual baselines"
@@ -404,14 +468,18 @@ visual:update:
 preview:live:
   extends: .node
   stage: preview
-  needs: [example:generate]
+  needs: [druxt, example:generate]
   timeout: 1h
   variables:
-    PREVIEW_DIR: example/nuxt/dist
+    PREVIEW_DIR: example/nuxt/.output/public
     PREVIEW_KEEP_ALIVE_MINUTES: '55'
     PREVIEW_LABEL: 'Example application'
+  # The example runs on Nuxt 2 until the next pull request ports it: as for
+  # example:generate, which this job needs.
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      exists:
+        - example/nuxt/nuxt.config.ts
       when: manual
       allow_failure: true
   script:
@@ -427,6 +495,7 @@ secret-detection:
   stage: lint
   image: alpine:3.21
   interruptible: true
+  needs: []
   dependencies: []
   variables:
     GITLEAKS_VERSION: '8.30.1'

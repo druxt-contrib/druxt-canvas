@@ -6,12 +6,22 @@ checks here are the same ones every Druxt module runs.
 ## Getting set up
 
 ```bash
+node scripts/build-druxt.mjs
 npm install
 ```
 
-That installs dependencies and enables the git hooks. If you skipped install
+Druxt 2 is not on npm yet, so the first line builds the Druxt packages the
+module needs from a pinned commit of `druxt/druxt.js`, with git and corepack.
+The second installs dependencies and enables the git hooks. If you skipped install
 scripts, run `npm run hooks:install` by hand, or the hooks stay on disk doing
 nothing.
+
+The pin in `scripts/druxt-source.json` is the head of a feature branch of
+`druxt/druxt.js`. When that branch merges, move the pin to the merged commit on
+the release line. After any change of the pin, do this in each directory whose
+`package.json` points at `vendor/druxt/`: delete `node_modules/@druxt`, run
+`npm install`, and commit the lock file. `npm ci` reads the new tarballs, but it
+installs the dependency tree the lock file records.
 
 The toolchain is pinned in `.mise.toml`. With [mise](https://mise.jdx.dev)
 installed, `mise install` gives you the same Node the pipeline uses.
@@ -27,12 +37,14 @@ when one is needed.
 
 ```bash
 npm run lint     # every check below except prose, which needs Vale installed
-npm test         # jest, with the coverage floor enforced
+npm run test:coverage  # build, vitest, with the coverage floor enforced
+npm run typecheck  # TypeScript over the sources and the tests
 ```
 
-The pre-commit hook runs both, so this is usually already done. The end-to-end
-and visual suites are not in the hook, because they need the example
-application built and served.
+The pre-commit hook runs the lint and the tests, so those are usually already
+done. The type check is not in the hook. Run it yourself before you push, and
+the pipeline runs it as well. The end-to-end and visual suites are not in the
+hook either, because they need the example application built and served.
 
 ## Commit messages
 
@@ -54,7 +66,7 @@ hand.
 
 ## Coverage
 
-`jest.config.js` carries a coverage floor measured from the current tests. It
+`vitest.config.ts` carries a coverage floor measured from the current tests. It
 is a floor. Raise it when coverage improves. Do not
 lower it to make a change pass: if a change drops coverage, the change needs a
 test.

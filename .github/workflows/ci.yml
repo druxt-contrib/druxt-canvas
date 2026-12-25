@@ -45,6 +45,10 @@ jobs:
       # written by is the one that installs it, and this file never names one.
       - run: corepack enable && corepack prepare --activate
 
+      # The Druxt 2 packages, built from source once per pin and cached. The
+      # overrides in package.json point at them.
+      - uses: ./.github/actions/druxt
+
       - run: npm ci
 
       - run: npm run lint:js
@@ -94,6 +98,10 @@ jobs:
 
       - run: corepack enable && corepack prepare --activate
 
+      # The Druxt 2 packages, built from source once per pin and cached. The
+      # overrides in package.json point at them.
+      - uses: ./.github/actions/druxt
+
       - run: npm ci
 
       - run: npm run build
@@ -108,16 +116,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pack-check"
           mv ./*.tgz "$RUNNER_TEMP/pack-check/pkg.tgz"
           PKG=$(node -p "require('./package.json').name")
-          MAIN=$(node -p "require('./package.json').main || 'index.js'")
+          MAIN=$(node -p "require('./package.json').exports['.'].import")
           cd "$RUNNER_TEMP/pack-check" && npm init -y > /dev/null
-          npm install ./pkg.tgz --legacy-peer-deps --no-audit --no-fund
+          # The same overrides as the package's own, as npm has no Druxt 2 yet.
+          for f in "$GITHUB_WORKSPACE"/vendor/druxt/druxt-*.tgz; do n=$(basename "$f" .tgz); npm pkg set "overrides.@druxt/${n#druxt-}=file:$f"; done
+          npm install ./pkg.tgz nuxt@^4.4.4 --no-audit --no-fund
           test -f "node_modules/$PKG/$MAIN"
 
-      # The coverage floor in jest.config.js is what fails here. Codecov below
+      # The coverage floor in vitest.config.ts is what fails here. Codecov below
       # adds the per-pull-request view on top and is not the gate.
-      - run: npm test -- --reporters=default --reporters=jest-junit --runInBand
-        env:
-          JEST_JUNIT_OUTPUT_DIR: reports/junit
+      - run: npm run test:coverage -- --reporter=default --reporter=junit --outputFile.junit=reports/junit/junit.xml
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: always()
@@ -134,28 +142,30 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           directory: ./coverage
 
-  # The test job runs on the locked Druxt release. This one runs the same tests on
-  # the oldest release the peer ranges admit, so a range can't claim a release
-  # the module no longer works with.
-  test-lowest:
+  # The GitLab test:typecheck job does the same. No build first: the component
+  # tests' app, whose generated types the check reads, installs this module
+  # from its source.
+  typecheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           persist-credentials: false
+
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version-file: .nvmrc
           cache: npm
+
       - run: corepack enable && corepack prepare --activate
+
+      # The Druxt 2 packages, built from source once per pin and cached. The
+      # overrides in package.json point at them.
+      - uses: ./.github/actions/druxt
+
       - run: npm ci
-      - name: Install the oldest supported Druxt
-        run: |
-          specs=$(node scripts/lowest-peers.mjs)
-          echo "Testing against $specs"
-          # shellcheck disable=SC2086
-          npm install --no-save --no-audit --no-fund $specs
-      - run: npm test -- --runInBand
+
+      - run: npm run typecheck
 
   # The example on a real backend: the module is built, the example installs it
   # by path, Drupal 11 is provisioned from scratch on SQLite, the example is
@@ -164,18 +174,23 @@ jobs:
   # runner, and this runner renders differently.
   e2e:
     runs-on: ubuntu-latest
+    # The example runs on Nuxt 2 until the next pull request ports it, and this
+    # module cannot load there. Each step after the checkout runs once
+    # example/nuxt/nuxt.config.ts, the Nuxt 4 example's config, exists.
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           persist-credentials: false
 
       - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240  # v2
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         with:
           php-version: '8.4'
           extensions: pdo_sqlite, gd, intl, zip, opcache
           tools: composer:2
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -184,27 +199,41 @@ jobs:
             example/nuxt/package-lock.json
 
       - run: corepack enable && corepack prepare --activate
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
+
+      # The Druxt 2 packages, built from source once per pin and cached. The
+      # overrides in package.json point at them.
+      - uses: ./.github/actions/druxt
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npm ci
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npm run build
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - name: Provision and start the example backend
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         env:
           WEBSERVER_HOST: 127.0.0.1
           WEBSERVER_PORT: 8888
         run: npm run example:assemble && npm run example:provision && npm run example:start
 
       - name: Backend answers JSON:API
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         run: . ./example/.env && curl -sf "${BASE_URL}/jsonapi" | grep -q '"jsonapi"'
 
       - run: npm run example:install
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npm run example:generate
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - run: npx playwright install --with-deps chromium
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
 
       - name: End-to-end tests against the generated example
+        if: hashFiles('example/nuxt/nuxt.config.ts') != ''
         run: |
           npm run serve &
           bash scripts/wait-for-server.sh

@@ -1,21 +1,26 @@
 {
   "$schema": "https://unpkg.com/knip@2/schema.json",
   "entry": [
-    "scripts/serve.js",
-    "src/index.js",
+    "src/module.ts",
+    "src/runtime/index.ts",
+    "scripts/serve.cjs",
     "scripts/*.mjs",
-    "test/**/*.test.js"
+    "test/**/*.test.{js,ts}",
+    "test/unit/fixtures/*/nuxt.config.ts"
   ],
-  "project": ["src/**/*.{js,vue}", "scripts/**/*.{js,mjs}"],
+  "project": ["src/**/*.{ts,vue}", "scripts/**/*.{cjs,mjs}"],
+  // The type check's own tsconfig files extend files that `nuxt prepare`
+  // generates, which a fresh checkout does not have. This one stands alone.
+  "typescript": { "config": ["tsconfig.json"] },
+  // The example's build output. A server build has a package.json of its own,
+  // and its bundle imports what it bundled.
+  "ignore": ["example/nuxt/.nuxt/**", "example/nuxt/.output/**"],
   "ignoreDependencies": [
-    // Invoked by name from .gitlab-ci.yml and .github/workflows, never
-    // imported. knip does not parse pipeline YAML.
-    "jest-junit",
-    // Registered by Jest through a transform name string in jest.config.js
-    // rather than imported.
-    "esbuild-jest",
-    "vue-jest",
-    // Peer of the Vue toolchain, resolved by vue-jest at runtime.
-    "vue-template-compiler"
+    // Installed by the module through installModule() with a name string, and
+    // devDependencies only so npm installs them from vendor/druxt/: the
+    // overrides alone cannot redirect a direct dependency.
+    "@druxt/core",
+    "@druxt/entity",
+    "@druxt/router"
   ]
 }

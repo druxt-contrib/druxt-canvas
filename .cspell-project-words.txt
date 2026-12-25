@@ -3,6 +3,7 @@
 actionlint
 Autobuild
 autobuild
+autolinks
 automerge
 badgen
 behaviour
@@ -11,6 +12,7 @@ cloudflared
 Codespaces
 colour
 commitlint
+commonmark
 consola
 corepack
 cspell
@@ -27,6 +29,7 @@ esbenp
 esbuild
 freetype
 gitleaks
+gpgsign
 hverlin
 hyperscript
 interruptible
@@ -44,13 +47,14 @@ libsqlite
 libxml
 libzip
 Licence
+linkify
 llms
 lndo
-macrotask
 markdownlint
 metatag
 metatags
 mise
+mkdist
 networkidle
 nproc
 Nuxt
@@ -61,6 +65,8 @@ nvmrc
 opcache
 opencode
 pdo
+Prebundle
+prebundle
 pyyaml
 refetches
 relock
@@ -71,7 +77,11 @@ shivammathur
 shortlink
 siroc
 sqlite
+transpiles
+typecheck
 unparseable
+unshallow
 vfox
 viewports
+vitest
 yamllint

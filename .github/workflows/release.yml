@@ -124,6 +124,10 @@ jobs:
       # corepack reads the packageManager field, as in ci.yml.
       - run: corepack enable && corepack prepare --activate
 
+      # The Druxt 2 packages, built from source once per pin and cached, as in
+      # ci.yml.
+      - uses: ./.github/actions/druxt
+
       - run: npm ci
 
       - name: Count pending changesets
@@ -181,10 +185,13 @@ jobs:
     needs: snapshot
     # workflow_dispatch takes no branch filter and can target a tag, so a tag
     # named like a release branch would otherwise pass the name test.
+    # Druxt 2 is not on npm yet, so a 2.x package could not be installed. The
+    # 2.x line publishes nothing until it is; remove the condition then.
     if: >-
       github.event_name != 'pull_request' &&
       startsWith(github.ref, 'refs/heads/') &&
       endsWith(github.ref, '.x') &&
+      !startsWith(github.ref_name, '2.') &&
       vars.NPM_PUBLISH == 'true' &&
       needs.snapshot.outputs.version != ''
     runs-on: ubuntu-latest
@@ -215,11 +222,45 @@ jobs:
           done
           echo "Published under the dev tag." >> "$GITHUB_STEP_SUMMARY"
 
+  # Builds the Druxt 2 packages for the version job, read-only. The build
+  # fetches druxt/druxt.js and runs its install and build, which must not run
+  # in a job that can write to the repository.
+  druxt:
+    if: ${{ !github.event.repository.fork && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version-file: .nvmrc
+
+      # corepack reads the packageManager field, as in ci.yml.
+      - run: corepack enable && corepack prepare --activate
+
+      # The Druxt 2 packages, built from source once per pin and cached, as in
+      # ci.yml.
+      - uses: ./.github/actions/druxt
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: druxt-packages
+          path: vendor/druxt
+          retention-days: 1
+          if-no-files-found: error
+
   # Opens or updates the version pull request. It holds a token that can write
   # to the repository, and the changesets action leaves that token on disk, so
   # this job installs without scripts, runs nothing but the changesets tooling,
-  # and builds and packs nothing. The pack job does that, read-only.
+  # and builds and packs nothing. The pack job does that, read-only. The Druxt 2
+  # packages its install needs come from the druxt job as an artifact, because
+  # building them runs another repository's code.
   version:
+    needs: druxt
     if: ${{ !github.event.repository.fork && github.event_name == 'push' }}
     runs-on: ubuntu-latest
     permissions:
@@ -252,6 +293,12 @@ jobs:
           cache: npm
 
       - run: corepack enable && corepack prepare --activate
+
+      # The Druxt 2 packages the druxt job built.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        with:
+          name: druxt-packages
+          path: vendor/druxt
 
       - run: npm ci --ignore-scripts
 
@@ -304,6 +351,10 @@ jobs:
 
       # corepack reads the packageManager field, as in ci.yml.
       - run: corepack enable && corepack prepare --activate
+
+      # The Druxt 2 packages, built from source once per pin and cached, as in
+      # ci.yml.
+      - uses: ./.github/actions/druxt
 
       - run: npm ci
 
@@ -373,7 +424,9 @@ jobs:
   # still creates a missing GitHub Release.
   release:
     needs: pack
-    if: needs.pack.outputs.tag != '' && vars.NPM_PUBLISH == 'true'
+    # Druxt 2 is not on npm yet, so a 2.x package could not be installed. The
+    # 2.x line publishes nothing until it is; remove the condition then.
+    if: needs.pack.outputs.tag != '' && vars.NPM_PUBLISH == 'true' && !startsWith(github.ref_name, '2.')
     runs-on: ubuntu-latest
     # Pauses for a required reviewer before anything reaches npm.
     environment: release

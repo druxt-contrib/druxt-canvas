@@ -1,0 +1,11 @@
+{
+  // Runtime code: Nuxt's app config, with its aliases, auto-imports and
+  // global component types, from the prepared test app.
+  "extends": "./test/nuxt/app/.nuxt/tsconfig.app.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "include": ["./test/nuxt/app/.nuxt/nuxt.d.ts", "./src/runtime/**/*"]
+}

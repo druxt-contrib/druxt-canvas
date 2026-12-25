@@ -9,6 +9,8 @@
 
 A release branch is named for its major, such as `0.x` or `1.x`. The workflow matches them by pattern, so a branch cut on demand releases too. Set `baseBranch` in `.changeset/config.json` to the branch your releases come from.
 
+The `2.x` line publishes nothing yet, on either channel. Druxt 2 is not on npm, so nobody could install a 2.x package. The `dev` and `release` jobs skip a branch whose name starts with `2.` until Druxt 2 is published, and then that condition is removed.
+
 ## Development releases
 
 A push to a release branch that adds or changes a changeset cuts a snapshot and publishes it under the `dev` tag:

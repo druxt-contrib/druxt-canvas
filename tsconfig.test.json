@@ -1,0 +1,16 @@
+{
+  // The unit and component tests: Nuxt's app config, as for the runtime code
+  // they import.
+  "extends": "./test/nuxt/app/.nuxt/tsconfig.app.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": ["node"]
+  },
+  "include": [
+    "./test/nuxt/app/.nuxt/nuxt.d.ts",
+    "./test/unit/*.ts",
+    "./test/nuxt/*.ts"
+  ]
+}

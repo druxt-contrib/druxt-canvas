@@ -1,6 +1,6 @@
-# Informational, not blocking. The blocking gate is jest's coverageThreshold,
-# which fails the job locally and in CI without depending on an external
-# service being reachable. This adds the per-merge-request diff view on top.
+# Informational, not blocking. The blocking gate is the coverage thresholds in
+# vitest.config.ts, which fail the job locally and in CI without depending on
+# an external service being reachable. This adds the per-merge-request diff view on top.
 coverage:
   status:
     project:

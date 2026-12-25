@@ -6,4 +6,4 @@
 # hook that slow gets bypassed with --no-verify until it may as well not exist.
 set -e
 npm run --silent lint
-npm test --silent
+npm run --silent test:coverage
